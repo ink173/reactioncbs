@@ -75,6 +75,16 @@ body {
 }
 </style>
 	<style>
+        /* Возвращаем кнопкам аркады их родные размеры и отступы */
+.custom-arcade-wrapper button {
+    width: auto !important; /* Убираем растягивание на всю ширину, если не нужно */
+    min-width: 160px !important; /* Задаем красивую минимальную ширину */
+    height: auto !important; /* Сбрасываем жесткую высоту от Тильды */
+    padding: 12px 30px !important; /* Делаем аккуратные отступы вокруг текста */
+    line-height: normal !important; /* Центрируем текст по вертикали */
+    box-sizing: border-box !important;
+}
+
         :root {
             --primary: #15455b;
             --accent: #00ffcc;
