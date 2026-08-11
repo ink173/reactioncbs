@@ -74,17 +74,8 @@ body {
     clear: both !important;
 }
 </style>
-	<style>
-        /* Возвращаем кнопкам аркады их родные размеры и отступы */
-.custom-arcade-wrapper button {
-    width: auto !important; /* Убираем растягивание на всю ширину, если не нужно */
-    min-width: 160px !important; /* Задаем красивую минимальную ширину */
-    height: auto !important; /* Сбрасываем жесткую высоту от Тильды */
-    padding: 12px 30px !important; /* Делаем аккуратные отступы вокруг текста */
-    line-height: normal !important; /* Центрируем текст по вертикали */
-    box-sizing: border-box !important;
-}
-
+	 <title>Игровой зал с настройкой шансов</title>
+    <style>
         :root {
             --primary: #15455b;
             --accent: #00ffcc;
@@ -202,49 +193,7 @@ body {
         /* Общие стили для всех линий разметки */
 .slot-line {
     position: absolute;
-    left: 0;
-    right: 0;
-    height: 3px; /* Сделали чуть толще для видимости */
-    z-index: 5;
-    pointer-events: none;
-    transform-origin: center; /* Вращение происходит точно вокруг центра контейнера */
-}
-
-/* Настройка первой линии */
-.slot-line.line-1 {
-    /* Сдвигаем на 15 пикселей выше центра и наклоняем на 5 градусов */
-    transform: translateY(-50%) translateY(0px) rotate(0deg);
     background: rgba(0, 200, 160, 0.5); /* Синяя */
-    top: 50%;
-}
-
-/* Настройка второй линии */
-.slot-line.line-2 {
-    /* Сдвигаем на 15 пикселей ниже центра и наклоняем в противоположную сторону */
-    transform: translateY(-50%) translateY(0px) rotate(0deg);
-    background: rgba(0, 90, 160, 0.5);
-    top: 20%;
-}
-/* Настройка второй линии */
-.slot-line.line-3 {
-    /* Сдвигаем на 15 пикселей ниже центра и наклоняем в противоположную сторону */
-    transform: translateY(-50%) translateY(0px) rotate(0deg);
-    background: rgba(0, 90, 160, 0.5); /* Для теста сделал розовой, чтобы вы их различали */
-    top: 80%;
-}
-/* Настройка второй линии */
-.slot-line.line-4 {
-    /* Сдвигаем на 15 пикселей ниже центра и наклоняем в противоположную сторону */
-    transform: translateY(-50%) translateY(0px) rotate(45deg);
-    background: rgba(0, 90, 160, 0.5); /* Для теста сделал розовой, чтобы вы их различали */
-    top: 50%;
-}
-/* Настройка второй линии */
-.slot-line.line-5 {
-    /* Сдвигаем на 15 пикселей ниже центра и наклоняем в противоположную сторону */
-    transform: translateY(-50%) translateY(0px) rotate(-45deg);
-    background: rgba(0, 90, 160, 0.5); /* Для теста сделал розовой, чтобы вы их различали */
-    top: 50%;
 }
 
         .reel {
@@ -951,56 +900,60 @@ backface-visibility: hidden;
 
 #rec1485415581 [data-elem-id="1761576953771"].t-sbs-anim_started.t-sbs-anim_reversed .tn-atom__sbs-anim-wrapper {-webkit-animation-direction: reverse;animation-direction: reverse;}</style><style>#tr-popup,#tr-popup * {all: unset;}#tr-popup {font: 15px "Segoe UI", Arial, Helvetica, sans-serif;color: #222;padding: 24px;display: block;z-index: 2147483647;position: absolute;max-width: 400px;min-width: 300px;direction: ltr;text-align: left;background: #fff;border-radius: 2px;box-sizing: border-box;box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1), 0 12px 24px 0 rgba(51, 51, 51, 0.3);transition: opacity, visibility;transition-duration: 0.2s;}#tr-popup[data-hidden="true"] {opacity: 0;visibility: hidden;}#tr-popup[data-position="top"] {margin-top: -12px;}#tr-popup[data-position="bottom"] {margin-top: 12px;}#tr-popup .tr-popup__arrow {top: 100%;left: 50%;width: 26px;height: 12px;display: block;position: absolute;margin-left: -13px;margin-top: -1px;background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNiIgaGVpZ2h0PSIxMiI+PHBhdGggZD0iTTAgMGwxMyAxMkwyNiAweiIgb3BhY2l0eT0iLjEiLz48cGF0aCBkPSJNMSAwbDEyIDExTDI1IDB6IiBmaWxsPSIjZmZmIi8+PC9zdmc+") no-repeat;}#tr-popup[data-position="bottom"] .tr-popup__arrow {top: auto;bottom: 100%;margin-bottom: -1px;transform: rotate(180deg);}#tr-popup .tr-popup__value,#tr-popup .tr-popup__block {word-wrap: break-word;white-space: pre-wrap;}[data-type="trSpan"][data-translated="true"][data-source-lang="ja"],[data-type="trSpan"][data-translated="true"][data-source-lang="zh"],#tr-popup .tr-popup__title_original,#tr-popup .tr-popup__block_a,#tr-popup .tr-popup__block_b,#tr-popup .tr-popup__button {font-family: "Segoe UI", Arial, Helvetica, sans-serif !important;}#tr-popup .tr-popup__title_original {font-weight: bold;}#tr-popup .tr-popup__block {display: block;}#tr-popup .tr-popup__link {cursor: pointer;-webkit-user-select: none;user-select: none;}#tr-popup .tr-popup__link_suggest {color: #1378d7;font-size: 13px;line-height: 18px;margin-right: 22px;}#tr-popup .tr-popup__link_suggest:hover,#tr-popup .tr-popup__link_suggest:active {color: #000;}#tr-popup .tr-popup__logo {height: 18px;opacity: 0.3;display: inline-block;transition: opacity 0.2s;vertical-align: top;}#tr-popup .tr-popup__logo_company {width: 34px;filter: brightness(0);background: url("https://yastatic.net/s3/trbro/v20.5.1.0/i/service_logo.svg");background-size: 34px;background-position: 0 -18px;}#tr-popup[lang="ru"] .tr-popup__logo_company {background-position: 0 0;}#tr-popup .tr-popup__logo_service {width: 42px;background: url("https://yastatic.net/s3/trbro/v20.5.1.0/i/service_name.svg");margin-left: 2px;background-size: 63px;background-position: 0 -18px;}#tr-popup[lang="ru"] .tr-popup__logo_service {width: 57px;background-position: 0 0;}#tr-popup[lang="uk"] .tr-popup__logo_service {width: 56px;background-position: 0 -36px;}#tr-popup[lang="tr"] .tr-popup__logo_service {width: 25px;background-position: 0 -54px;}#tr-popup .tr-popup__link_service:hover .tr-popup__logo {opacity: 0.6;}#tr-popup .tr-popup__input {width: 100%;height: 80px;resize: none;border: 2px solid #e5e5e5;padding: 8px;display: block;font-size: 15px;box-sizing: border-box;border-radius: 2px;}#tr-popup .tr-popup__input:focus {border-color: #bbb;}#tr-popup .tr-popup__block_a,#tr-popup .tr-popup__block_b {margin-top: 16px;}#tr-popup .tr-popup__block_a {display: flex;justify-content: space-between;}#tr-popup .tr-popup__block_b {position: relative;}#tr-popup .tr-popup__block_submit {text-align: right;margin-top: 24px;}#tr-popup .tr-popup__overlay {top: 0;left: 0;right: 0;bottom: 0;position: absolute;}#tr-popup .tr-popup__overlay_submitted {color: #999;z-index: 1;display: flex;background: #fff;align-items: center;justify-content: center;}#tr-popup:not([data-expanded="true"]) .tr-popup__block_b,#tr-popup:not([data-submitted="true"]) .tr-popup__overlay_submitted {display: none;}#tr-popup .tr-popup__menu {font-size: 13px;opacity: 0;visibility: hidden;white-space: nowrap;position: absolute;bottom: 100%;margin-bottom: 8px;padding: 4px 14px;z-index: 1;background-color: #f5f5f5;border: 1px solid #bbb;border-radius: 2px;box-shadow: 0px 0 0 1px rgba(0, 0, 0, 0.1), 0 8px 14px 0 rgba(51, 51, 51, 0.3);}#tr-popup[data-menu-position="left"] .tr-popup__menu {right: 0;}#tr-popup[data-menu="true"] .tr-popup__menu {opacity: 1;visibility: visible;}#tr-popup .tr-popup__menu:hover {background-color: #efefef;}#tr-popup .tr-popup__button {cursor: pointer;display: inline-block;-webkit-user-select: none;user-select: none;}#tr-popup .tr-popup__button_menu,#tr-popup .tr-popup__button_close {top: 4px;width: 20px;height: 20px;opacity: 0.3;position: absolute;}#tr-popup .tr-popup__button_close {right: 4px;background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PHBhdGggZD0iTTkuMjkzIDEwTDYuMTQ2IDYuODU0YS41LjUgMCAxIDEgLjcwOC0uNzA4TDEwIDkuMjkzbDMuMTQ2LTMuMTQ3YS41LjUgMCAwIDEgLjcwOC43MDhMMTAuNzA3IDEwbDMuMTQ3IDMuMTQ2YS41LjUgMCAwIDEtLjcwOC43MDhMMTAgMTAuNzA3bC0zLjE0NiAzLjE0N2EuNS41IDAgMCAxLS43MDgtLjcwOEw5LjI5MyAxMHoiLz48L3N2Zz4=");}#tr-popup .tr-popup__button_menu {right: 24px;background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMjAiIHdpZHRoPSIyMCI+PHBhdGggZD0ibTUgNnYxaDEwdi0xaC0xMHptMCAzdjFoMTB2LTFoLTEwem0wIDN2MWgxMHYtMWgtMTB6Ii8+PC9zdmc+");}#tr-popup .tr-popup__button_menu:hover,#tr-popup .tr-popup__button_close:hover {opacity: 0.5;}#tr-popup .tr-popup__button_close:active {opacity: 0.6;}#tr-popup[data-menu="true"] .tr-popup__button_menu {opacity: 1;}#tr-popup .tr-popup__button_submit {color: #000;height: 28px;padding: 0 16px;font-size: 13px;min-width: 112px;background: #fc0;box-sizing: border-box;text-align: center;line-height: 28px;border-radius: 2px;}#tr-popup .tr-popup__button_submit:hover {background: #ffb800;}#tr-popup .tr-popup__button_submit:active {background: #ffa400;}#tr-popup[data-invalid="true"] .tr-popup__button_submit {color: rgba(0, 0, 0, 0.5);cursor: default;background: rgba(0, 0, 0, 0.1);}[data-type="trSpan"][data-selected="true"] {color: #222 !important;background: #cce4f7 !important;}[data-type="trSpan"] {font-size: inherit !important;}</style><style type="text/css">div.t-records {opacity: 1;}</style></head> <body class="t-body" style="margin:0;"> <!--allrecords--> <div id="allrecords" class="t-records" data-hook="blocks-collection-content-node" data-tilda-project-id="14208491" data-tilda-page-id="74235855" data-tilda-page-alias="home" data-tilda-formskey="78368e7611b48dada608d2ef14208491" data-tilda-cookie="no" data-tilda-lazy="yes" data-tilda-root-zone="com" data-tilda-project-country="RU"> <!--header--> <header id="t-header" class="t-records" data-hook="blocks-collection-content-node" data-tilda-project-id="14208491" data-tilda-page-id="75016206" data-tilda-page-alias="up" data-tilda-formskey="78368e7611b48dada608d2ef14208491" data-tilda-cookie="no" data-tilda-lazy="yes" data-tilda-root-zone="com" data-tilda-project-country="RU"> <div id="rec1259580921" class="r t-rec" style="--zoom: 1;" data-animationappear="off" data-record-type="396"> <!-- T396 --> <style>#rec1259580921 .t396__artboard{position:fixed;width:100%;left:0;top:0;transform:translateY(-100%);transition:transform 0.15s;z-index:990;}#rec1259580921 .t396__artboard{height:66px;}#rec1259580921 .t396__filter{height:66px;}#rec1259580921 .t396__carrier{height:66px;background-position:center center;background-attachment:scroll;background-size:cover;background-repeat:no-repeat;}@media screen and (max-width:1199px){#rec1259580921 .t396__artboard,#rec1259580921 .t396__filter,#rec1259580921 .t396__carrier{}#rec1259580921 .t396__filter{}#rec1259580921 .t396__carrier{background-attachment:scroll;}}@media screen and (max-width:959px){#rec1259580921 .t396__artboard,#rec1259580921 .t396__filter,#rec1259580921 .t396__carrier{}#rec1259580921 .t396__filter{}#rec1259580921 .t396__carrier{background-attachment:scroll;}}@media screen and (max-width:639px){#rec1259580921 .t396__artboard,#rec1259580921 .t396__filter,#rec1259580921 .t396__carrier{}#rec1259580921 .t396__filter{}#rec1259580921 .t396__carrier{background-attachment:scroll;}}@media screen and (max-width:479px){#rec1259580921 .t396__artboard,#rec1259580921 .t396__filter,#rec1259580921 .t396__carrier{height:166px;}#rec1259580921 .t396__filter{}#rec1259580921 .t396__carrier{background-attachment:scroll;}}#rec1259580921 .tn-elem[data-elem-id="1756823801460"]{z-index:3;top:0px;;left:-6300px;;width:1000%;height:66px;}#rec1259580921 .tn-elem[data-elem-id="1756823801460"] .tn-atom{border-radius:0px 0px 0px 0px;background-color:#292939;background-position:center center;background-attachment:fixed;border-width:var(--t396-borderwidth,0);border-style:var(--t396-borderstyle,solid);border-color:var(--t396-bordercolor,transparent);transition:background-color var(--t396-speedhover,0s) ease-in-out,color var(--t396-speedhover,0s) ease-in-out,border-color var(--t396-speedhover,0s) ease-in-out,box-shadow var(--t396-shadowshoverspeed,0.2s) ease-in-out;}@media screen and (max-width:1199px){#rec1259580921 .tn-elem[data-elem-id="1756823801460"]{display:table;}#rec1259580921 .tn-elem[data-elem-id="1756823801460"] .tn-atom{background-size:cover;background-attachment:scroll;}}@media screen and (max-width:959px){#rec1259580921 .tn-elem[data-elem-id="1756823801460"]{display:table;}#rec1259580921 .tn-elem[data-elem-id="1756823801460"] .tn-atom{background-size:cover;}}@media screen and (max-width:639px){#rec1259580921 .tn-elem[data-elem-id="1756823801460"]{display:table;}#rec1259580921 .tn-elem[data-elem-id="1756823801460"] .tn-atom{background-size:cover;}}@media screen and (max-width:479px){#rec1259580921 .tn-elem[data-elem-id="1756823801460"]{display:table;top:0px;;left:-246px;;width:1904%;height:166px;}#rec1259580921 .tn-elem[data-elem-id="1756823801460"] .tn-atom{background-size:cover;}}#rec1259580921 .tn-elem[data-elem-id="1757144296516"]{color:#fafafa;z-index:3;top:0px;;left:calc(50% - 600px + 80px);;width:273px;height:66px;}#rec1259580921 .tn-elem[data-elem-id="1757144296516"] .tn-atom{vertical-align:middle;color:#fafafa;font-size:36px;font-family:var(--t-text-font,Arial);line-height:1.55;font-weight:400;background-position:center center;border-width:var(--t396-borderwidth,0);border-style:var(--t396-borderstyle,solid);border-color:var(--t396-bordercolor,transparent);transition:background-color var(--t396-speedhover,0s) ease-in-out,color var(--t396-speedhover,0s) ease-in-out,border-color var(--t396-speedhover,0s) ease-in-out,box-shadow var(--t396-shadowshoverspeed,0.2s) ease-in-out;--t396-shadow-text-opacity:100%;text-shadow:var(--t396-shadow-text-x,0px) var(--t396-shadow-text-y,0px) var(--t396-shadow-text-blur,0px) rgba(var(--t396-shadow-text-color),var(--t396-shadow-text-opacity,100%));}@media screen and (max-width:1199px){#rec1259580921 .tn-elem[data-elem-id="1757144296516"]{display:table;width:px;}#rec1259580921 .tn-elem[data-elem-id="1757144296516"] .tn-atom{white-space:normal;background-size:cover;}}@media screen and (max-width:959px){#rec1259580921 .tn-elem[data-elem-id="1757144296516"]{display:table;width:px;}#rec1259580921 .tn-elem[data-elem-id="1757144296516"] .tn-atom{white-space:normal;background-size:cover;}}@media screen and (max-width:639px){#rec1259580921 .tn-elem[data-elem-id="1757144296516"]{display:table;width:px;}#rec1259580921 .tn-elem[data-elem-id="1757144296516"] .tn-atom{white-space:normal;background-size:cover;}}@media screen and (max-width:479px){#rec1259580921 .tn-elem[data-elem-id="1757144296516"]{display:table;left:calc(50% - 160px + 23px);;width:px;}#rec1259580921 .tn-elem[data-elem-id="1757144296516"] .tn-atom{white-space:normal;background-size:cover;}}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"]{color:#ffffff;text-align:center;z-index:3;top:18px;;left:calc(50% - 600px + 510px);;width:130px;height:31px;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom{color:#ffffff;font-size:20px;font-family:var(--t-text-font,Arial);line-height:1.55;font-weight:700;text-transform:capitalize;border-radius:30px 30px 30px 30px;background-position:center center;--t396-speedhover:0.2s;transition:background-color var(--t396-speedhover,0s) ease-in-out,color var(--t396-speedhover,0s) ease-in-out,border-color var(--t396-speedhover,0s) ease-in-out,box-shadow var(--t396-shadowshoverspeed,0.2s) ease-in-out;--t396-bgcolor-color:#303040;--t396-bgcolor-image:none;background-color:var(--t396-bgcolor-color,transparent);-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom::after{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom .tn-atom__button-content{column-gap:10px;padding:0px 0px 0px 0px;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom .tn-atom__button-text{transition:color var(--t396-speedhover,0s) ease-in-out;color:#ffffff;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom .tn-atom__button-border::before{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom .tn-atom__button-border::after{display:none;}@media (hover),(min-width:0\0){#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom:hover::after{opacity:0;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom:hover{animation-name:none;}}@media screen and (max-width:1199px){#rec1259580921 .tn-elem[data-elem-id="175714422864459170"]{display:block;width:px;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom{white-space:normal;background-size:cover;background-color:var(--t396-bgcolor-color,transparent);}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom::after{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom .tn-atom__button-text{overflow:visible;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom .tn-atom__button-border::before{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom .tn-atom__button-border::after{display:none;}@media (hover),(min-width:0\0){#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom:hover::after{opacity:0;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom:hover{animation-name:none;}}}@media screen and (max-width:959px){#rec1259580921 .tn-elem[data-elem-id="175714422864459170"]{display:block;width:px;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom{white-space:normal;background-size:cover;background-color:var(--t396-bgcolor-color,transparent);}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom::after{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom .tn-atom__button-text{overflow:visible;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom .tn-atom__button-border::before{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom .tn-atom__button-border::after{display:none;}@media (hover),(min-width:0\0){#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom:hover::after{opacity:0;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom:hover{animation-name:none;}}}@media screen and (max-width:639px){#rec1259580921 .tn-elem[data-elem-id="175714422864459170"]{display:block;width:px;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom{white-space:normal;background-size:cover;background-color:var(--t396-bgcolor-color,transparent);}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom::after{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom .tn-atom__button-text{overflow:visible;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom .tn-atom__button-border::before{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom .tn-atom__button-border::after{display:none;}@media (hover),(min-width:0\0){#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom:hover::after{opacity:0;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom:hover{animation-name:none;}}}@media screen and (max-width:479px){#rec1259580921 .tn-elem[data-elem-id="175714422864459170"]{display:block;top:71px;;left:calc(50% - 160px + 180px);;width:130px;height:31px;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom{white-space:normal;background-size:cover;background-color:var(--t396-bgcolor-color,transparent);}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom::after{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom .tn-atom__button-text{overflow:visible;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom .tn-atom__button-border::before{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom .tn-atom__button-border::after{display:none;}@media (hover),(min-width:0\0){#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom:hover::after{opacity:0;}#rec1259580921 .tn-elem[data-elem-id="175714422864459170"] .tn-atom:hover{animation-name:none;}}}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"]{color:#ffffff;text-align:center;z-index:3;top:18px;;left:calc(50% - 600px + 680px);;width:130px;height:31px;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom{color:#ffffff;font-size:20px;font-family:var(--t-text-font,Arial);line-height:1.55;font-weight:700;text-transform:capitalize;border-radius:30px 30px 30px 30px;background-position:center center;--t396-speedhover:0.2s;transition:background-color var(--t396-speedhover,0s) ease-in-out,color var(--t396-speedhover,0s) ease-in-out,border-color var(--t396-speedhover,0s) ease-in-out,box-shadow var(--t396-shadowshoverspeed,0.2s) ease-in-out;--t396-bgcolor-color:#303040;--t396-bgcolor-image:none;background-color:var(--t396-bgcolor-color,transparent);-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom::after{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom .tn-atom__button-content{column-gap:10px;padding:0px 0px 0px 0px;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom .tn-atom__button-text{transition:color var(--t396-speedhover,0s) ease-in-out;color:#ffffff;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom .tn-atom__button-border::before{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom .tn-atom__button-border::after{display:none;}@media (hover),(min-width:0\0){#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom:hover::after{opacity:0;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom:hover{animation-name:none;}}@media screen and (max-width:1199px){#rec1259580921 .tn-elem[data-elem-id="175714421311637630"]{display:block;width:px;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom{white-space:normal;background-size:cover;background-color:var(--t396-bgcolor-color,transparent);}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom::after{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom .tn-atom__button-text{overflow:visible;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom .tn-atom__button-border::before{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom .tn-atom__button-border::after{display:none;}@media (hover),(min-width:0\0){#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom:hover::after{opacity:0;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom:hover{animation-name:none;}}}@media screen and (max-width:959px){#rec1259580921 .tn-elem[data-elem-id="175714421311637630"]{display:block;width:px;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom{white-space:normal;background-size:cover;background-color:var(--t396-bgcolor-color,transparent);}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom::after{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom .tn-atom__button-text{overflow:visible;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom .tn-atom__button-border::before{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom .tn-atom__button-border::after{display:none;}@media (hover),(min-width:0\0){#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom:hover::after{opacity:0;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom:hover{animation-name:none;}}}@media screen and (max-width:639px){#rec1259580921 .tn-elem[data-elem-id="175714421311637630"]{display:block;width:px;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom{white-space:normal;background-size:cover;background-color:var(--t396-bgcolor-color,transparent);}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom::after{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom .tn-atom__button-text{overflow:visible;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom .tn-atom__button-border::before{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom .tn-atom__button-border::after{display:none;}@media (hover),(min-width:0\0){#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom:hover::after{opacity:0;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom:hover{animation-name:none;}}}@media screen and (max-width:479px){#rec1259580921 .tn-elem[data-elem-id="175714421311637630"]{display:block;top:121px;;left:calc(50% - 160px + 10px);;width:130px;height:31px;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom{white-space:normal;background-size:cover;background-color:var(--t396-bgcolor-color,transparent);}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom::after{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom .tn-atom__button-text{overflow:visible;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom .tn-atom__button-border::before{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom .tn-atom__button-border::after{display:none;}@media (hover),(min-width:0\0){#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom:hover::after{opacity:0;}#rec1259580921 .tn-elem[data-elem-id="175714421311637630"] .tn-atom:hover{animation-name:none;}}}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"]{color:#ffffff;text-align:center;z-index:3;top:18px;;left:calc(50% - 600px + 850px);;width:130px;height:31px;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom{color:#ffffff;font-size:20px;font-family:var(--t-text-font,Arial);line-height:1.55;font-weight:700;text-transform:capitalize;border-radius:30px 30px 30px 30px;background-position:center center;--t396-speedhover:0.2s;transition:background-color var(--t396-speedhover,0s) ease-in-out,color var(--t396-speedhover,0s) ease-in-out,border-color var(--t396-speedhover,0s) ease-in-out,box-shadow var(--t396-shadowshoverspeed,0.2s) ease-in-out;--t396-bgcolor-color:#303040;--t396-bgcolor-image:none;background-color:var(--t396-bgcolor-color,transparent);-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom::after{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom .tn-atom__button-content{column-gap:10px;padding:0px 0px 0px 0px;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom .tn-atom__button-text{transition:color var(--t396-speedhover,0s) ease-in-out;color:#ffffff;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom .tn-atom__button-border::before{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom .tn-atom__button-border::after{display:none;}@media (hover),(min-width:0\0){#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom:hover::after{opacity:0;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom:hover{animation-name:none;}}@media screen and (max-width:1199px){#rec1259580921 .tn-elem[data-elem-id="175714417739491210"]{display:block;width:px;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom{white-space:normal;background-size:cover;background-color:var(--t396-bgcolor-color,transparent);}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom::after{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom .tn-atom__button-text{overflow:visible;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom .tn-atom__button-border::before{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom .tn-atom__button-border::after{display:none;}@media (hover),(min-width:0\0){#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom:hover::after{opacity:0;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom:hover{animation-name:none;}}}@media screen and (max-width:959px){#rec1259580921 .tn-elem[data-elem-id="175714417739491210"]{display:block;width:px;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom{white-space:normal;background-size:cover;background-color:var(--t396-bgcolor-color,transparent);}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom::after{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom .tn-atom__button-text{overflow:visible;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom .tn-atom__button-border::before{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom .tn-atom__button-border::after{display:none;}@media (hover),(min-width:0\0){#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom:hover::after{opacity:0;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom:hover{animation-name:none;}}}@media screen and (max-width:639px){#rec1259580921 .tn-elem[data-elem-id="175714417739491210"]{display:block;width:px;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom{white-space:normal;background-size:cover;background-color:var(--t396-bgcolor-color,transparent);}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom::after{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom .tn-atom__button-text{overflow:visible;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom .tn-atom__button-border::before{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom .tn-atom__button-border::after{display:none;}@media (hover),(min-width:0\0){#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom:hover::after{opacity:0;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom:hover{animation-name:none;}}}@media screen and (max-width:479px){#rec1259580921 .tn-elem[data-elem-id="175714417739491210"]{display:block;top:121px;;left:calc(50% - 160px + 180px);;width:130px;height:31px;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom{white-space:normal;background-size:cover;background-color:var(--t396-bgcolor-color,transparent);}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom::after{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom .tn-atom__button-text{overflow:visible;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom .tn-atom__button-border::before{display:none;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom .tn-atom__button-border::after{display:none;}@media (hover),(min-width:0\0){#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom:hover::after{opacity:0;}#rec1259580921 .tn-elem[data-elem-id="175714417739491210"] .tn-atom:hover{animation-name:none;}}}#rec1259580921 .tn-elem[data-elem-id="1756824791624"]{color:#ffffff;text-align:center;z-index:3;top:18px;;left:calc(50% - 600px + 1020px);;width:130px;height:31px;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom{color:#ffffff;font-size:20px;font-family:var(--t-text-font,Arial);line-height:1.55;font-weight:700;text-transform:capitalize;border-radius:30px 30px 30px 30px;background-position:center center;--t396-speedhover:0.2s;transition:background-color var(--t396-speedhover,0s) ease-in-out,color var(--t396-speedhover,0s) ease-in-out,border-color var(--t396-speedhover,0s) ease-in-out,box-shadow var(--t396-shadowshoverspeed,0.2s) ease-in-out;--t396-bgcolor-color:#303040;--t396-bgcolor-image:none;background-color:var(--t396-bgcolor-color,transparent);-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom::after{display:none;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom .tn-atom__button-content{column-gap:10px;padding:0px 0px 0px 0px;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom .tn-atom__button-text{transition:color var(--t396-speedhover,0s) ease-in-out;color:#ffffff;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom .tn-atom__button-border::before{display:none;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom .tn-atom__button-border::after{display:none;}@media (hover),(min-width:0\0){#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom:hover::after{opacity:0;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom:hover{animation-name:none;}}@media screen and (max-width:1199px){#rec1259580921 .tn-elem[data-elem-id="1756824791624"]{display:block;width:px;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom{white-space:normal;background-size:cover;background-color:var(--t396-bgcolor-color,transparent);}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom::after{display:none;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom .tn-atom__button-text{overflow:visible;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom .tn-atom__button-border::before{display:none;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom .tn-atom__button-border::after{display:none;}@media (hover),(min-width:0\0){#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom:hover::after{opacity:0;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom:hover{animation-name:none;}}}@media screen and (max-width:959px){#rec1259580921 .tn-elem[data-elem-id="1756824791624"]{display:block;width:px;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom{white-space:normal;background-size:cover;background-color:var(--t396-bgcolor-color,transparent);}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom::after{display:none;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom .tn-atom__button-text{overflow:visible;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom .tn-atom__button-border::before{display:none;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom .tn-atom__button-border::after{display:none;}@media (hover),(min-width:0\0){#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom:hover::after{opacity:0;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom:hover{animation-name:none;}}}@media screen and (max-width:639px){#rec1259580921 .tn-elem[data-elem-id="1756824791624"]{display:block;width:px;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom{white-space:normal;background-size:cover;background-color:var(--t396-bgcolor-color,transparent);}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom::after{display:none;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom .tn-atom__button-text{overflow:visible;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom .tn-atom__button-border::before{display:none;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom .tn-atom__button-border::after{display:none;}@media (hover),(min-width:0\0){#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom:hover::after{opacity:0;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom:hover{animation-name:none;}}}@media screen and (max-width:479px){#rec1259580921 .tn-elem[data-elem-id="1756824791624"]{display:block;top:71px;;left:calc(50% - 160px + 10px);;width:130px;height:31px;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom{white-space:normal;background-size:cover;background-color:var(--t396-bgcolor-color,transparent);}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom::after{display:none;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom .tn-atom__button-text{overflow:visible;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom .tn-atom__button-border::before{display:none;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom .tn-atom__button-border::after{display:none;}@media (hover),(min-width:0\0){#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom:hover::after{opacity:0;}#rec1259580921 .tn-elem[data-elem-id="1756824791624"] .tn-atom:hover{animation-name:none;}}}#rec1259580921 .tn-elem[data-elem-id="175714722653494200"]{z-index:3;top:9px;;left:calc(50% - 600px + 669px);;width:150px;height:50px;}#rec1259580921 .tn-elem[data-elem-id="175714722653494200"] .tn-atom{border-radius:0px 0px 0px 0px;background-position:center center;background-size:cover;background-repeat:no-repeat;border-width:var(--t396-borderwidth,0);border-style:var(--t396-borderstyle,solid);border-color:var(--t396-bordercolor,transparent);transition:background-color var(--t396-speedhover,0s) ease-in-out,color var(--t396-speedhover,0s) ease-in-out,border-color var(--t396-speedhover,0s) ease-in-out,box-shadow var(--t396-shadowshoverspeed,0.2s) ease-in-out;}@media (min-width:1200px){#rec1259580921 .tn-elem.t396__elem--anim-hidden[data-elem-id="175714722653494200"]{opacity:0;}}@media screen and (max-width:1199px){#rec1259580921 .tn-elem[data-elem-id="175714722653494200"]{display:table;}}@media screen and (max-width:959px){#rec1259580921 .tn-elem[data-elem-id="175714722653494200"]{display:table;}}@media screen and (max-width:639px){#rec1259580921 .tn-elem[data-elem-id="175714722653494200"]{display:table;}}@media screen and (max-width:479px){#rec1259580921 .tn-elem[data-elem-id="175714722653494200"]{display:table;top:112px;;left:calc(50% - 160px + 0px);;width:150px;height:50px;}}#rec1259580921 .tn-elem[data-elem-id="175714723553119730"]{z-index:3;top:8px;;left:calc(50% - 600px + 1009px);;width:150px;height:50px;}#rec1259580921 .tn-elem[data-elem-id="175714723553119730"] .tn-atom{border-radius:0px 0px 0px 0px;background-position:center center;background-size:cover;background-repeat:no-repeat;border-width:var(--t396-borderwidth,0);border-style:var(--t396-borderstyle,solid);border-color:var(--t396-bordercolor,transparent);transition:background-color var(--t396-speedhover,0s) ease-in-out,color var(--t396-speedhover,0s) ease-in-out,border-color var(--t396-speedhover,0s) ease-in-out,box-shadow var(--t396-shadowshoverspeed,0.2s) ease-in-out;}@media (min-width:1200px){#rec1259580921 .tn-elem.t396__elem--anim-hidden[data-elem-id="175714723553119730"]{opacity:0;}}@media screen and (max-width:1199px){#rec1259580921 .tn-elem[data-elem-id="175714723553119730"]{display:table;}}@media screen and (max-width:959px){#rec1259580921 .tn-elem[data-elem-id="175714723553119730"]{display:table;}}@media screen and (max-width:639px){#rec1259580921 .tn-elem[data-elem-id="175714723553119730"]{display:table;}}@media screen and (max-width:479px){#rec1259580921 .tn-elem[data-elem-id="175714723553119730"]{display:table;top:62px;;left:calc(50% - 160px + 0px);;width:150px;height:50px;}}#rec1259580921 .tn-elem[data-elem-id="175714721590159450"]{z-index:3;top:8px;;left:calc(50% - 600px + 839px);;width:150px;height:50px;}#rec1259580921 .tn-elem[data-elem-id="175714721590159450"] .tn-atom{border-radius:0px 0px 0px 0px;background-position:center center;background-size:cover;background-repeat:no-repeat;border-width:var(--t396-borderwidth,0);border-style:var(--t396-borderstyle,solid);border-color:var(--t396-bordercolor,transparent);transition:background-color var(--t396-speedhover,0s) ease-in-out,color var(--t396-speedhover,0s) ease-in-out,border-color var(--t396-speedhover,0s) ease-in-out,box-shadow var(--t396-shadowshoverspeed,0.2s) ease-in-out;}@media (min-width:1200px){#rec1259580921 .tn-elem.t396__elem--anim-hidden[data-elem-id="175714721590159450"]{opacity:0;}}@media screen and (max-width:1199px){#rec1259580921 .tn-elem[data-elem-id="175714721590159450"]{display:table;}}@media screen and (max-width:959px){#rec1259580921 .tn-elem[data-elem-id="175714721590159450"]{display:table;}}@media screen and (max-width:639px){#rec1259580921 .tn-elem[data-elem-id="175714721590159450"]{display:table;}}@media screen and (max-width:479px){#rec1259580921 .tn-elem[data-elem-id="175714721590159450"]{display:table;top:112px;;left:calc(50% - 160px + 170px);;width:150px;height:50px;}}#rec1259580921 .tn-elem[data-elem-id="1757146810218"]{z-index:3;top:8px;;left:calc(50% - 600px + 499px);;width:150px;height:50px;}#rec1259580921 .tn-elem[data-elem-id="1757146810218"] .tn-atom{border-radius:0px 0px 0px 0px;background-position:center center;background-size:cover;background-repeat:no-repeat;border-width:var(--t396-borderwidth,0);border-style:var(--t396-borderstyle,solid);border-color:var(--t396-bordercolor,transparent);transition:background-color var(--t396-speedhover,0s) ease-in-out,color var(--t396-speedhover,0s) ease-in-out,border-color var(--t396-speedhover,0s) ease-in-out,box-shadow var(--t396-shadowshoverspeed,0.2s) ease-in-out;}@media (min-width:1200px){#rec1259580921 .tn-elem.t396__elem--anim-hidden[data-elem-id="1757146810218"]{opacity:0;}}@media screen and (max-width:1199px){#rec1259580921 .tn-elem[data-elem-id="1757146810218"]{display:table;}}@media screen and (max-width:959px){#rec1259580921 .tn-elem[data-elem-id="1757146810218"]{display:table;}}@media screen and (max-width:639px){#rec1259580921 .tn-elem[data-elem-id="1757146810218"]{display:table;}}@media screen and (max-width:479px){#rec1259580921 .tn-elem[data-elem-id="1757146810218"]{display:table;top:62px;;left:calc(50% - 160px + 170px);;width:150px;height:50px;}}</style> <div class="t396"> <div class="t396__artboard rendered t396__artboard-fixed-no-bg t396__artboard-fixed-active" data-artboard-recid="1259580921" data-artboard-screens="320,480,640,960,1200" data-artboard-height="66" data-artboard-valign="center" data-artboard-upscale="grid" data-artboard-pos="fixed" data-artboard-fixed-trigger="400" data-artboard-appear-anim="fixslide" data-artboard-fixed-need-js="y" data-artboard-height-res-320="166" data-artboard-proxy-min-offset-top="0" data-artboard-proxy-min-height="66" data-artboard-proxy-max-height="66"> <div class="t396__carrier" data-artboard-recid="1259580921"></div> <div class="t396__filter" data-artboard-recid="1259580921"></div> <div class="t396__elem tn-elem tn-elem__12595809211756823801460 t-animate t-animate_started" data-elem-id="1756823801460" data-elem-type="shape" data-field-top-value="0" data-field-left-value="-6300" data-field-height-value="66" data-field-width-value="1000" data-field-axisy-value="top" data-field-axisx-value="left" data-field-container-value="window" data-field-topunits-value="px" data-field-leftunits-value="px" data-field-heightunits-value="px" data-field-widthunits-value="%" data-animate-style="zoomin" data-animate-duration="1" data-animate-scale="0.9" data-field-widthmode-value="fixed" data-field-heightmode-value="fixed" data-field-top-res-320-value="0" data-field-left-res-320-value="-246" data-field-height-res-320-value="166" data-field-width-res-320-value="1904" data-field-container-res-320-value="window" data-fields="width,height,top,left,container,axisx,axisy,widthunits,heightunits,leftunits,topunits" style="width: 15140px; left: -6300px; top: 0px; height: 66px; transform: scale(0.9); transition-duration: 1s;"> <div class="tn-atom"> </div> </div> <div class="t396__elem tn-elem tn-elem__12595809211757144296516" data-elem-id="1757144296516" data-elem-type="text" data-field-top-value="0" data-field-left-value="80" data-field-height-value="66" data-field-width-value="273" data-field-axisy-value="top" data-field-axisx-value="left" data-field-container-value="grid" data-field-topunits-value="px" data-field-leftunits-value="px" data-field-heightunits-value="px" data-field-widthunits-value="px" data-field-textfit-value="fixedsize" data-field-fontsize-value="36" data-field-left-res-320-value="23" data-fields="top,left,width,height,container,axisx,axisy,widthunits,leftunits,topunits" style="top: 0px; left: 237px; width: 273px; height: 66px;"> <div class="tn-atom" field="tn_text_1757144296516" style="--lh-px: 56px; line-height: 56px;"><ya-tr-span data-index="0-0" data-translated="true" data-source-lang="en" data-target-lang="ru" data-value="Архив Мефезора" data-translation="Архив Мефезора" data-ch="0" data-type="trSpan" style="visibility: inherit !important;">Архив Мефезора</ya-tr-span></div> </div> <div class="t396__elem tn-elem tn-elem__1259580921175714422864459170" data-elem-id="175714422864459170" data-elem-type="button" data-field-top-value="18" data-field-left-value="510" data-field-height-value="31" data-field-width-value="130" data-field-axisy-value="top" data-field-axisx-value="left" data-field-container-value="grid" data-field-topunits-value="px" data-field-leftunits-value="px" data-field-heightunits-value="px" data-field-widthunits-value="px" data-field-textfit-value="fixedsize" data-field-widthmode-value="fixed" data-field-fontsize-value="20" data-field-top-res-320-value="71" data-field-left-res-320-value="180" data-field-height-res-320-value="31" data-field-width-res-320-value="130" data-field-container-res-320-value="grid" data-field-textfit-res-320-value="fixedsize" data-fields="top,left,width,height,container,axisx,axisy,caption,leftunits,topunits" style="top: 18px; left: 667px; width: 130px; height: 31px;"> <a class="tn-atom" href="https://arhivsmef.tilda.ws/"> <div class="tn-atom__button-content"> <span class="tn-atom__button-text"><ya-tr-span data-index="1-0" data-translated="true" data-source-lang="en" data-target-lang="ru" data-value="Home" data-translation="Главная" data-ch="0" data-type="trSpan" style="visibility: inherit !important;">Главная</ya-tr-span></span> </div> <span class="tn-atom__button-border"></span> </a> </div> <div class="t396__elem tn-elem tn-elem__1259580921175714421311637630" data-elem-id="175714421311637630" data-elem-type="button" data-field-top-value="18" data-field-left-value="680" data-field-height-value="31" data-field-width-value="130" data-field-axisy-value="top" data-field-axisx-value="left" data-field-container-value="grid" data-field-topunits-value="px" data-field-leftunits-value="px" data-field-heightunits-value="px" data-field-widthunits-value="px" data-field-textfit-value="fixedsize" data-field-widthmode-value="fixed" data-field-fontsize-value="20" data-field-top-res-320-value="121" data-field-left-res-320-value="10" data-field-height-res-320-value="31" data-field-width-res-320-value="130" data-field-container-res-320-value="grid" data-field-textfit-res-320-value="fixedsize" data-fields="top,left,width,height,container,axisx,axisy,caption,leftunits,topunits" style="top: 18px; left: 837px; width: 130px; height: 31px;"> <a class="tn-atom" href="https://arhivsmef.tilda.ws/"> <div class="tn-atom__button-content"> <span class="tn-atom__button-text"><ya-tr-span data-index="2-0" data-translated="true" data-source-lang="en" data-target-lang="ru" data-value="lost" data-translation="потерянные" data-ch="0" data-type="trSpan" style="visibility: inherit !important;">потерянные</ya-tr-span></span> </div> <span class="tn-atom__button-border"></span> </a> </div> <div class="t396__elem tn-elem tn-elem__1259580921175714417739491210" data-elem-id="175714417739491210" data-elem-type="button" data-field-top-value="18" data-field-left-value="850" data-field-height-value="31" data-field-width-value="130" data-field-axisy-value="top" data-field-axisx-value="left" data-field-container-value="grid" data-field-topunits-value="px" data-field-leftunits-value="px" data-field-heightunits-value="px" data-field-widthunits-value="px" data-field-textfit-value="fixedsize" data-field-widthmode-value="fixed" data-field-fontsize-value="20" data-field-top-res-320-value="121" data-field-left-res-320-value="180" data-field-height-res-320-value="31" data-field-width-res-320-value="130" data-field-container-res-320-value="grid" data-field-textfit-res-320-value="fixedsize" data-fields="top,left,width,height,container,axisx,axisy,caption,leftunits,topunits" style="top: 18px; left: 1007px; width: 130px; height: 31px;"> <a class="tn-atom" href="https://arhivsmef.tilda.ws/#adminpagerool"> <div class="tn-atom__button-content"> <span class="tn-atom__button-text"><ya-tr-span data-index="3-0" data-translated="true" data-source-lang="en" data-target-lang="ru" data-value="Admin" data-translation="Администратор" data-ch="0" data-type="trSpan" style="visibility: inherit !important;">Администратор</ya-tr-span></span> </div> <span class="tn-atom__button-border"></span> </a> </div> <div class="t396__elem tn-elem tn-elem__12595809211756824791624" data-elem-id="1756824791624" data-elem-type="button" data-field-top-value="18" data-field-left-value="1020" data-field-height-value="31" data-field-width-value="130" data-field-axisy-value="top" data-field-axisx-value="left" data-field-container-value="grid" data-field-topunits-value="px" data-field-leftunits-value="px" data-field-heightunits-value="px" data-field-widthunits-value="px" data-field-textfit-value="fixedsize" data-field-widthmode-value="fixed" data-field-fontsize-value="20" data-field-top-res-320-value="71" data-field-left-res-320-value="10" data-field-height-res-320-value="31" data-field-width-res-320-value="130" data-field-container-res-320-value="grid" data-field-textfit-res-320-value="fixedsize" data-fields="top,left,width,height,container,axisx,axisy,caption,leftunits,topunits" style="top: 18px; left: 1177px; width: 130px; height: 31px;"> <a class="tn-atom" href="https://arhivsmef.tilda.ws/info"> <div class="tn-atom__button-content"> <span class="tn-atom__button-text"><ya-tr-span data-index="4-0" data-translated="true" data-source-lang="en" data-target-lang="ru" data-value="инфо" data-translation="инфо" data-ch="0" data-type="trSpan" style="visibility: inherit !important;">инфо</ya-tr-span></span> </div> <span class="tn-atom__button-border"></span> </a> </div> <div class="t396__elem tn-elem tn-elem__1259580921175714722653494200" data-elem-id="175714722653494200" data-elem-type="shape" data-field-top-value="9" data-field-left-value="669" data-field-height-value="50" data-field-width-value="150" data-field-axisy-value="top" data-field-axisx-value="left" data-field-container-value="grid" data-field-topunits-value="px" data-field-leftunits-value="px" data-field-heightunits-value="px" data-field-widthunits-value="px" data-animate-sbs-event="hover" data-animate-sbs-opts="[{&#39;mx&#39;:0,&#39;my&#39;:0,&#39;sx&#39;:1,&#39;sy&#39;:1,&#39;op&#39;:1,&#39;ro&#39;:0,&#39;ti&#39;:0,&#39;ea&#39;:&#39;0&#39;,&#39;dt&#39;:0},{&#39;mx&#39;:0,&#39;my&#39;:0,&#39;sx&#39;:1.1,&#39;sy&#39;:1.1,&#39;op&#39;:0,&#39;ro&#39;:0,&#39;ti&#39;:0,&#39;ea&#39;:&#39;0&#39;,&#39;dt&#39;:0},{&#39;mx&#39;:0,&#39;my&#39;:0,&#39;sx&#39;:1.1,&#39;sy&#39;:1.1,&#39;op&#39;:0.5,&#39;ro&#39;:0,&#39;ti&#39;:400,&#39;ea&#39;:&#39;0&#39;,&#39;dt&#39;:0},{&#39;mx&#39;:0,&#39;my&#39;:0,&#39;sx&#39;:1,&#39;sy&#39;:1,&#39;op&#39;:1,&#39;ro&#39;:0,&#39;ti&#39;:400,&#39;ea&#39;:&#39;0&#39;,&#39;dt&#39;:0}]" data-field-widthmode-value="fixed" data-field-heightmode-value="fixed" data-field-top-res-320-value="112" data-field-left-res-320-value="0" data-field-height-res-320-value="50" data-field-width-res-320-value="150" data-field-container-res-320-value="grid" data-fields="width,height,top,left,container,axisx,axisy,widthunits,heightunits,leftunits,topunits" style="width: 150px; left: 826px; top: 9px; height: 50px;">  <div class="tn-atom__sbs-anim-wrapper js-sbs-anim-trigger_hover" style="display: inherit; width: inherit; height: inherit; opacity: 0; pointer-events: none;" id="sbs-1259580921-175714722653494200"><a class="tn-atom t-bgimg loaded" href="https://arhivsmef.tilda.ws/" data-original="https://static.tildacdn.com/tild3530-3435-4133-b636-363466643636/path_duton.svg" aria-label="" role="img" style="pointer-events: auto; background-image: url(&quot;https://static.tildacdn.com/tild3530-3435-4133-b636-363466643636/path_duton.svg&quot;);"> </a></div></div> <div class="t396__elem tn-elem tn-elem__1259580921175714723553119730 t-sbs-anim_started t-sbs-anim_reversed" data-elem-id="175714723553119730" data-elem-type="shape" data-field-top-value="8" data-field-left-value="1009" data-field-height-value="50" data-field-width-value="150" data-field-axisy-value="top" data-field-axisx-value="left" data-field-container-value="grid" data-field-topunits-value="px" data-field-leftunits-value="px" data-field-heightunits-value="px" data-field-widthunits-value="px" data-animate-sbs-event="hover" data-animate-sbs-opts="[{&#39;mx&#39;:0,&#39;my&#39;:0,&#39;sx&#39;:1,&#39;sy&#39;:1,&#39;op&#39;:1,&#39;ro&#39;:0,&#39;ti&#39;:0,&#39;ea&#39;:&#39;0&#39;,&#39;dt&#39;:0},{&#39;mx&#39;:0,&#39;my&#39;:0,&#39;sx&#39;:1.1,&#39;sy&#39;:1.1,&#39;op&#39;:0,&#39;ro&#39;:0,&#39;ti&#39;:0,&#39;ea&#39;:&#39;0&#39;,&#39;dt&#39;:0},{&#39;mx&#39;:0,&#39;my&#39;:0,&#39;sx&#39;:1.1,&#39;sy&#39;:1.1,&#39;op&#39;:0.5,&#39;ro&#39;:0,&#39;ti&#39;:400,&#39;ea&#39;:&#39;0&#39;,&#39;dt&#39;:0},{&#39;mx&#39;:0,&#39;my&#39;:0,&#39;sx&#39;:1,&#39;sy&#39;:1,&#39;op&#39;:1,&#39;ro&#39;:0,&#39;ti&#39;:400,&#39;ea&#39;:&#39;0&#39;,&#39;dt&#39;:0}]" data-field-widthmode-value="fixed" data-field-heightmode-value="fixed" data-field-top-res-320-value="62" data-field-left-res-320-value="0" data-field-height-res-320-value="50" data-field-width-res-320-value="150" data-field-container-res-320-value="grid" data-fields="width,height,top,left,container,axisx,axisy,widthunits,heightunits,leftunits,topunits" style="width: 150px; left: 1166px; top: 8px; height: 50px;" data-planned-dir="">  <div class="tn-atom__sbs-anim-wrapper js-sbs-anim-trigger_hover" style="display: inherit; width: inherit; height: inherit; opacity: 0; pointer-events: none;" id="sbs-1259580921-175714723553119730"><a class="tn-atom t-bgimg loaded" href="https://arhivsmef.tilda.ws/info" data-original="https://static.tildacdn.com/tild3530-3435-4133-b636-363466643636/path_duton.svg" aria-label="" role="img" style="pointer-events: auto; background-image: url(&quot;https://static.tildacdn.com/tild3530-3435-4133-b636-363466643636/path_duton.svg&quot;);"> </a></div></div> <div class="t396__elem tn-elem tn-elem__1259580921175714721590159450" data-elem-id="175714721590159450" data-elem-type="shape" data-field-top-value="8" data-field-left-value="839" data-field-height-value="50" data-field-width-value="150" data-field-axisy-value="top" data-field-axisx-value="left" data-field-container-value="grid" data-field-topunits-value="px" data-field-leftunits-value="px" data-field-heightunits-value="px" data-field-widthunits-value="px" data-animate-sbs-event="hover" data-animate-sbs-opts="[{&#39;mx&#39;:0,&#39;my&#39;:0,&#39;sx&#39;:1,&#39;sy&#39;:1,&#39;op&#39;:1,&#39;ro&#39;:0,&#39;ti&#39;:0,&#39;ea&#39;:&#39;0&#39;,&#39;dt&#39;:0},{&#39;mx&#39;:0,&#39;my&#39;:0,&#39;sx&#39;:1.1,&#39;sy&#39;:1.1,&#39;op&#39;:0,&#39;ro&#39;:0,&#39;ti&#39;:0,&#39;ea&#39;:&#39;0&#39;,&#39;dt&#39;:0},{&#39;mx&#39;:0,&#39;my&#39;:0,&#39;sx&#39;:1.1,&#39;sy&#39;:1.1,&#39;op&#39;:0.5,&#39;ro&#39;:0,&#39;ti&#39;:400,&#39;ea&#39;:&#39;0&#39;,&#39;dt&#39;:0},{&#39;mx&#39;:0,&#39;my&#39;:0,&#39;sx&#39;:1,&#39;sy&#39;:1,&#39;op&#39;:1,&#39;ro&#39;:0,&#39;ti&#39;:400,&#39;ea&#39;:&#39;0&#39;,&#39;dt&#39;:0}]" data-field-widthmode-value="fixed" data-field-heightmode-value="fixed" data-field-top-res-320-value="112" data-field-left-res-320-value="170" data-field-height-res-320-value="50" data-field-width-res-320-value="150" data-field-container-res-320-value="grid" data-fields="width,height,top,left,container,axisx,axisy,widthunits,heightunits,leftunits,topunits" style="width: 150px; left: 996px; top: 8px; height: 50px;">  <div class="tn-atom__sbs-anim-wrapper js-sbs-anim-trigger_hover" style="display: inherit; width: inherit; height: inherit; opacity: 0; pointer-events: none;" id="sbs-1259580921-175714721590159450"><a class="tn-atom t-bgimg loaded" href="https://arhivsmef.tilda.ws/adminpage#adminpagerool" data-original="https://static.tildacdn.com/tild3530-3435-4133-b636-363466643636/path_duton.svg" aria-label="" role="img" style="pointer-events: auto; background-image: url(&quot;https://static.tildacdn.com/tild3530-3435-4133-b636-363466643636/path_duton.svg&quot;);"> </a></div></div> <div class="t396__elem tn-elem tn-elem__12595809211757146810218" data-elem-id="1757146810218" data-elem-type="shape" data-field-top-value="8" data-field-left-value="499" data-field-height-value="50" data-field-width-value="150" data-field-axisy-value="top" data-field-axisx-value="left" data-field-container-value="grid" data-field-topunits-value="px" data-field-leftunits-value="px" data-field-heightunits-value="px" data-field-widthunits-value="px" data-animate-sbs-event="hover" data-animate-sbs-opts="[{&#39;mx&#39;:0,&#39;my&#39;:0,&#39;sx&#39;:1,&#39;sy&#39;:1,&#39;op&#39;:1,&#39;ro&#39;:0,&#39;ti&#39;:0,&#39;ea&#39;:&#39;0&#39;,&#39;dt&#39;:0},{&#39;mx&#39;:0,&#39;my&#39;:0,&#39;sx&#39;:1.1,&#39;sy&#39;:1.1,&#39;op&#39;:0,&#39;ro&#39;:0,&#39;ti&#39;:0,&#39;ea&#39;:&#39;0&#39;,&#39;dt&#39;:0},{&#39;mx&#39;:0,&#39;my&#39;:0,&#39;sx&#39;:1.1,&#39;sy&#39;:1.1,&#39;op&#39;:0.5,&#39;ro&#39;:0,&#39;ti&#39;:400,&#39;ea&#39;:&#39;0&#39;,&#39;dt&#39;:0},{&#39;mx&#39;:0,&#39;my&#39;:0,&#39;sx&#39;:1,&#39;sy&#39;:1,&#39;op&#39;:1,&#39;ro&#39;:0,&#39;ti&#39;:400,&#39;ea&#39;:&#39;0&#39;,&#39;dt&#39;:0}]" data-field-widthmode-value="fixed" data-field-heightmode-value="fixed" data-field-top-res-320-value="62" data-field-left-res-320-value="170" data-field-height-res-320-value="50" data-field-width-res-320-value="150" data-field-container-res-320-value="grid" data-fields="width,height,top,left,container,axisx,axisy,widthunits,heightunits,leftunits,topunits" style="width: 150px; left: 656px; top: 8px; height: 50px;">  <div class="tn-atom__sbs-anim-wrapper js-sbs-anim-trigger_hover" style="display: inherit; width: inherit; height: inherit; opacity: 0; pointer-events: none;" id="sbs-1259580921-1757146810218"><a class="tn-atom t-bgimg loaded" href="https://arhivsmef.tilda.ws/" data-original="https://static.tildacdn.com/tild3530-3435-4133-b636-363466643636/path_duton.svg" aria-label="" role="img" style="pointer-events: auto; background-image: url(&quot;https://static.tildacdn.com/tild3530-3435-4133-b636-363466643636/path_duton.svg&quot;);"> </a></div></div> </div> </div> <script>t_onReady(function() {t_onFuncLoad('t396_init',function() {t396_init('1259580921');});});</script> <!-- /T396 --> </div> </header> <!--/header--> 
 <main class="custom-arcade-wrapper">
-    <body>
+   <body>
 
     <div class="nav-tabs">
-        <button class="tab-btn active" onclick="switchPage('slot-page', this)">🎰 Слот-машина</button>
-        <button class="tab-btn" onclick="switchPage('wheel-page', this)">🎡 Колесо фортуны</button>
+        <button class="tab-btn active" onclick="showPage('slots')">🎰 Слот-машина</button>
+        <button class="tab-btn" onclick="showPage('wheel')">🎡 Колесо фортуны</button>
+        <button class="tab-btn" onclick="showPage('dice')">🎲 форсировочка</button>
     </div>
 
     <!-- СТРАНИЦА 1: СЛОТ-МАШИНА -->
-    <div id="slot-page" class="page active">
-        <div class="section">
+<!-- Начало страницы слотов -->
+<div id="slots" class="page active">
+    
+    <!-- Главная двухколоночная сетка на весь экран -->
+    <div style="display: flex; flex-direction: row; gap: 20px; justify-content: center; align-items: start; max-width: 1100px; margin: 20px auto; padding: 0 10px; width: 100%; box-sizing: border-box;">
+        
+        <!-- ЛЕВАЯ КОЛОНКА: Твоя оригинальная темная карточка игры -->
+        <div class="section" style="margin: 0; flex: 1; min-width: 450px; max-width: 600px;">
             <h2>Рулеточка</h2>
             <div class="controls">
                 <div class="slot-machine-container" id="slot-machine">
-    <!-- ДВЕ ЛИНИИ ВЫИГРЫША -->
-    <div class="slot-line line-1"></div>
-    <div class="slot-line line-2"></div>
-    <div class="slot-line line-3"></div>
-    <div class="slot-line line-4"></div>
-    <div class="slot-line line-5"></div>
-    
-    <!-- Барабаны создаются через JS ниже -->
-</div>
-            
-            <button style="width:100%; background: #356; color: #000;" onclick="spinSlots()">Крутить слоты!</button>
-        </div>
-                <label>Символы и веса через запятую (Символ:Вес):</label>
-                <input type="text" id="slot-symbols" value="🍒:169,🍋:160,🍇:60,🍏:60,🌮:60,💎:30,173:20,💣:20,☠:5,">
-                <div class="hint"><details class="collapsible-info">
-    <summary>Посмотреть правила</summary>
-    <div align="center" class="content">
-        <p align="center"><h2 align="center"> Сумируются по линиям</h2></p>
-        <p align="center"><h2 align="center">(3 горизонтальне 2 косые)</h2></p>
-        <p style="text-align: justify; text-align-last: justify; width: 100%; max-width: 400px;">🍒&nbsp;1&nbsp;=&nbsp;0 🍒&nbsp;2&nbsp;=&nbsp;0 🍒&nbsp;3&nbsp;=&nbsp;+5</p>
-        <p style="text-align: justify; text-align-last: justify; width: 100%; max-width: 400px;">🍋&nbsp;1&nbsp;=&nbsp;0 🍋&nbsp;2&nbsp;=&nbsp;0 🍋&nbsp;3&nbsp;=&nbsp;+10</p>
-        <p style="text-align: justify; text-align-last: justify; width: 100%; max-width: 400px;">🍇&nbsp;1&nbsp;=&nbsp;0 🍇&nbsp;2&nbsp;=&nbsp;0 🍇&nbsp;3&nbsp;=&nbsp;+20</p>
-        <p style="text-align: justify; text-align-last: justify; width: 100%; max-width: 400px;">🍏&nbsp;1&nbsp;=&nbsp;0 🍏&nbsp;2&nbsp;=&nbsp;0 🍏&nbsp;3&nbsp;=&nbsp;+20</p>
-        <p style="text-align: justify; text-align-last: justify; width: 100%; max-width: 400px;">🌮&nbsp;1&nbsp;=&nbsp;0 🌮&nbsp;2&nbsp;=&nbsp;0  🌮&nbsp;3&nbsp;=&nbsp;Х2</p>
-        <p style="text-align: justify; text-align-last: justify; width: 100%; max-width: 400px;">💎&nbsp;1&nbsp;=&nbsp;0 💎&nbsp;2&nbsp;=&nbsp;Х5 💎&nbsp;3&nbsp;=&nbsp;Х10</p>
-        <p style="text-align: justify; text-align-last: justify; width: 100%; max-width: 400px;">173&nbsp;1&nbsp;=&nbsp;0   173&nbsp;2&nbsp;=&nbsp;Х10    173&nbsp;3&nbsp;=&nbsp;Х10&nbsp;инвентарь</p>
-        <p align="center"><h2 align="center">Сумируются друг с другом по главной линии</h2></p>
-        <p style="text-align: justify; text-align-last: justify; width: 100%; max-width: 400px;">💣&nbsp;1&nbsp;=&nbsp;-10    💣&nbsp;2&nbsp;=&nbsp;/2     💣&nbsp;3&nbsp;=&nbsp;-СТАК</p>
-        <p style="text-align: justify; text-align-last: justify; width: 100%; max-width: 400px;">☠&nbsp;1&nbsp;=&nbsp;/2     ☠&nbsp;2&nbsp;=&nbsp;-СТАК     ☠&nbsp;3&nbsp;=&nbsp;-ИНВЕНТАРЬ</p>
-        <p align="center">==================================</p>
-        <p align="center"><h2 align="center">Джекпот = х50 инвентарь</h2></p>
-        <p align="center">==================================</p>
-    </div>
-</details>
+                    <!-- Линии будут рисоваться кодом JS поверх -->
+                </div>
             </div>
-                
-                <div class="row-controls">
+            
+            
+
+            <!-- Твои настройки (символы, веса, инпуты ширины и высоты) -->
+            
+    <div class="settings-block">
+        <button class="btn" style="width: max-content !important; background: #356; color: #fff; margin: 15px auto; display: block;" onclick="spinSlots()">Крутить слоты!</button>
+
+        <label>Символы и веса через запятую (Символ:Вес):</label>
+        <input type="text" id="slot-symbols" value="🍒:169,🍋:160,🍇:60,🍏:60,🌮:60,💎:30,173:20,💣:20,☠:5,">
+        <div class="hint"><details class="collapsible-info">
+            <summary>Посмотреть правила</summary>
+            <div align="center" class="content">
+            <p align="center"><h2 align="center"> Сумируются по линиям</h2></p>
+            <p align="center"><h2 align="center">(3 горизонтальне 2 косые)</h2></p>
+             <p style="text-align: justify; text-align-last: justify; width: 100%; max-width: 400px;">🍒&nbsp;1&nbsp;=&nbsp;0 🍒&nbsp;2&nbsp;=&nbsp;0 🍒&nbsp;3&nbsp;=&nbsp;+5</p>
+            <p style="text-align: justify; text-align-last: justify; width: 100%; max-width: 400px;">🍋&nbsp;1&nbsp;=&nbsp;0 🍋&nbsp;2&nbsp;=&nbsp;0 🍋&nbsp;3&nbsp;=&nbsp;+10</p>
+            <p style="text-align: justify; text-align-last: justify; width: 100%; max-width: 400px;">🍇&nbsp;1&nbsp;=&nbsp;0 🍇&nbsp;2&nbsp;=&nbsp;0 🍇&nbsp;3&nbsp;=&nbsp;+20</p>
+            <p style="text-align: justify; text-align-last: justify; width: 100%; max-width: 400px;">🍏&nbsp;1&nbsp;=&nbsp;0 🍏&nbsp;2&nbsp;=&nbsp;0 🍏&nbsp;3&nbsp;=&nbsp;+20</p>
+            <p style="text-align: justify; text-align-last: justify; width: 100%; max-width: 400px;">🌮&nbsp;1&nbsp;=&nbsp;0 🌮&nbsp;2&nbsp;=&nbsp;0  🌮&nbsp;3&nbsp;=&nbsp;Х2</p>
+            <p style="text-align: justify; text-align-last: justify; width: 100%; max-width: 400px;">💎&nbsp;1&nbsp;=&nbsp;0 💎&nbsp;2&nbsp;=&nbsp;Х5 💎&nbsp;3&nbsp;=&nbsp;Х10</p>
+            <p style="text-align: justify; text-align-last: justify; width: 100%; max-width: 400px;">173&nbsp;1&nbsp;=&nbsp;0   173&nbsp;2&nbsp;=&nbsp;Х10    173&nbsp;3&nbsp;=&nbsp;Х10&nbsp;инвентарь</p>
+            <p align="center"><h2 align="center">Сумируются друг с другом по главной линии</h2></p>
+            <p style="text-align: justify; text-align-last: justify; width: 100%; max-width: 400px;">💣&nbsp;1&nbsp;=&nbsp;-10    💣&nbsp;2&nbsp;=&nbsp;/2     💣&nbsp;3&nbsp;=&nbsp;-СТАК</p>
+            <p style="text-align: justify; text-align-last: justify; width: 100%; max-width: 400px;">☠&nbsp;1&nbsp;=&nbsp;/2     ☠&nbsp;2&nbsp;=&nbsp;-СТАК     ☠&nbsp;3&nbsp;=&nbsp;-ИНВЕНТАРЬ</p>
+            <p align="center">==================================</p>
+            <p align="center"><h2 align="center">Джекпот = х50 инвентарь</h2></p>
+            <p align="center">==================================</p>
+            </div></details>
+        </div>
+         <div class="row-controls">
                     <div>
                         <label>Барабанов (ширина):</label>
                         <input type="number" id="slot-count" value="3" min="1" max="6">
@@ -1009,19 +962,58 @@ backface-visibility: hidden;
                         <label>Рядов (высота):</label>
                         <input type="number" id="slot-rows" value="3" min="1" max="5">
                     </div>
-                </div>
-                <div align="center">
-                <button onclick="initSlots()">Применить настройки</button></div>
             </div>
-            
-
+            <div align="center">
+                <button onclick="initSlots()">Применить настройки</button>
+            </div>
     </div>
+    
+    
+
+    
+    <!-- Барабаны создаются через JS ниже -->
+</div>
+            
+            <!-- ПРАВАЯ КОЛОНКА: Новый независимый боковой монитор выплат -->
+        <div id="slot-sidebar-results" style="width: 320px; min-width: 320px; background: #0b1e24; border: 2px solid #15455b; border-radius: 12px; padding: 20px; color: #ffffff; font-family: monospace; box-shadow: 0 8px 24px rgba(0,0,0,0.5); text-align: left; box-sizing: border-box;">
+            <h3 style="color: #00ffcc; border-bottom: 2px solid #15455b; padding-bottom: 10px; margin-top: 0; text-transform: uppercase; letter-spacing: 1px; font-size: 16px;">Монитор Выплат</h3>
+            <div id="slot-log">
+                <span style="color: #557788; font-style: italic; font-size: 13px;">Ожидание запуска барабанов...</span>
+            </div>
+        </div>
+    </div>
+               
+
+</div>
 
     <!-- СТРАНИЦА 2: КОЛЕСО ФОРТУНЫ -->
-    <div id="wheel-page" class="page">
-        <div class="section">
-            <h2>Колесо фортуны</h2>
-            <div class="controls">
+    
+
+<div id="wheel" class="page" style="display: none; text-align: center; max-width: 1000px; margin: 20px auto; padding: 0 15px; box-sizing: border-box;">
+
+    
+    <!-- ЛЕВАЯ КОЛОНКА (Оригинальная карточка игры) -->
+    <div class="section" style="display: inline-block; vertical-align: top; width: 500px; margin: 0 10px 20px 10px; text-align: center; box-sizing: border-box;">
+        <h2>Колесо Фортуны</h2>
+        <div class="controls" style="display: block; margin: 0 auto; width: 400px; height: 400px;">
+            <!-- ДОЛЖНО БЫТЬ СТРОГО ТАК: -->
+        <!-- Контейнер для колеса и физической стрелочки сверху -->
+        <div style="position: relative; width: 400px; height: 400px; margin: 0 auto;">
+            
+            <!-- Сама стрелочка (Сверху на 12 часах, указывает строго вниз) -->
+            <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 15px solid transparent; border-right: 15px solid transparent; border-top: 25px solid #ffcc00; filter: drop-shadow(0px 0px 5px #ffcc00); z-index: 100; pointer-events: none;"></div>
+            
+            <!-- Халст колеса -->
+            <canvas id="wheelCanvas" width="400" height="400" style="display: block; width: 400px; height: 400px;"></canvas>
+        </div>
+
+        </div>
+        
+        <button class="spinBtn" onclick="spinWheel()" style="width: max-content !important; margin: 15px auto; display: block;">Крутить колесо!</button>
+
+
+        <!-- Блок с настройками предметов колеса -->
+        <div class="controls">
                 <label>Варианты и веса (Название:Вес, каждый с новой строки):</label>
                  <!-- Чётки верности (Beads of Fealty)Хрупкая корона (Brittle Crown)Трупный цвет (Corpsebloom)Вызывающее долото (Defiant Gouge)Эгоцентризм (Egocentrism)Сосредоточенное схождение (Focused Convergence)Жест утопленника (Gesture of the Drowned)Наручи светового потока (Light Flux Pauldron)Ртутный позвоночник (Mercurial Rachis)Чистота (Purity)Формованное стекло (Shaped Glass)Наручи каменного потока (Stone Flux Pauldron)Трансцендентность (Transcendence)Надгробное слово нулю (Eulogy Zero)Долгое одиночество (Longstanding Solitude)Идол милосердия (Merciful Idol) Взгляд Ереси (Visions of Heresy)  Крючья Ереси (Hooks of Heresy)  Шаги Ереси (Strides of Heresy) Сущность Ереси (Essence of Heresy) -->
                 <textarea id="wheel-items" rows="6">Чётки верности (Beads of Fealty):170&#10;Хрупкая корона (Brittle Crown):50&#10;Трупоблум (Corpsebloom):90&#10;Взывающее долото (Defiant Gouge):190&#10;Эгоцентризм (Egocentrism):5&#10;Целенаправленная Конвергенция (Focused Convergence):130&#10;Жест утопленника (Gesture of the Drowned):110&#10;Наручи светового потока (Light Flux Pauldron):70&#10;Ртутный позвоночник (Mercurial Rachis):100&#10;Чистота (Purity):90&#10;Формованное стекло (Shaped Glass):30&#10;Наручи каменного потока (Stone Flux Pauldron):70&#10;Трансцендентность (Transcendence):70&#10;нетроная гиря (Neutronium Weight):80&#10;Надгробное слово нулю (Eulogy Zero):30&#10;Долгое одиночество (Longstanding Solitude):110&#10;Идол милосердия (Merciful Idol):200&#10;Взгляд Ереси (Visions of Heresy):35&#10;Крючья Ереси (Hooks of Heresy):35&#10;Шаги Ереси (Strides of Heresy):35&#10;Сущность Ереси (Essence of Heresy):35&#10;</textarea>
@@ -1032,44 +1024,134 @@ backface-visibility: hidden;
                 </label>
                 <button onclick="initWheel()">Обновить колесо</button>
             </div>
+    </div>
 
-            <div class="wheel-wrapper">
-                <div class="pointer"></div>
-                <canvas id="wheel-canvas" width="300" height="300"></canvas>
+
+       <!-- ПРАВАЯ КОЛОНКА (Монитор Наград) с защитой от растягивания вниз -->
+    <div id="wheel-sidebar-results" style="display: inline-block; vertical-align: top; width: 320px; margin: 0 10px; background: #0b1e24; border: 2px solid #15455b; border-radius: 12px; padding: 20px; color: #ffffff; font-family: monospace; box-shadow: 0 8px 24px rgba(0,0,0,0.5); text-align: left; box-sizing: border-box; height: fit-content; align-self: start;">
+        <h3 style="color: #ffcc00; border-bottom: 2px solid #15455b; padding-bottom: 10px; margin-top: 0; text-transform: uppercase; letter-spacing: 1px; font-size: 16px;">Монитор Наград</h3>
+        <div id="wheel-log">
+            <span style="color: #557788; font-style: italic; font-size: 13px;">Колесо готово к запуску...</span>
+        </div>
+    </div>
+
+
+</div> 
+
+<!-- СТРАНИЦА КУБОВ С 3 СЧЕТЧИКАМИ НАВЕРХУ -->
+<div id="dice" class="page" style="display: none; text-align: center; max-width: 600px; margin: 20px auto; padding: 0 15px; box-sizing: border-box;">
+    
+    <div class="section" style="width: 100%; margin: 0 auto; text-align: center; box-sizing: border-box;">
+        <h2>Покер на костях</h2>
+        
+        <!-- Три независимых счетчика над кубами -->
+              <!-- Три независимых счетчика над кубами с постоянным названием комбо -->
+        <div style="background: #07161b; border: 2px solid #15455b; border-radius: 8px; padding: 12px; margin: 15px 0; font-family: monospace;">
+            <div style="display: flex; justify-content: space-around; align-items: center;">
+                <div style="text-align: center;">
+                    <div style="font-size: 11px; color: #88aabb; text-transform: uppercase;">Очки</div>
+                    <div id="dice-stat-points" style="font-size: 20px; color: #00ffcc; font-weight: bold; min-width: 50px;">0</div>
+                </div>
+                <div style="text-align: center; border-left: 1px dashed #15455b; border-right: 1px dashed #15455b; padding: 0 20px;">
+                    <div style="font-size: 11px; color: #88aabb; text-transform: uppercase;">Множитель</div>
+                    <div id="dice-stat-mult" style="font-size: 20px; color: #ffcc00; font-weight: bold; min-width: 50px;">x0</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 11px; color: #88aabb; text-transform: uppercase;">Итого</div>
+                    <div id="dice-stat-total" style="font-size: 20px; color: #ffffff; font-weight: bold; min-width: 50px; text-shadow: 0 0 5px #fff;">0</div>
+                </div>
             </div>
+            <!-- Новая плашка: Название комбинации, которая останется гореть на экране -->
+            <div id="dice-stat-combo-name" style="text-align: center; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #15455b; font-size: 13px; color: #88aabb; letter-spacing: 0.5px;">
+                Комбинация: <span style="color: #ffffff; font-weight: bold;">Ожидание броска...</span>
+            </div>
+        </div>
 
-            <button style="width:100%; background: var(--accent); color: #000;" id="spin-wheel-btn" onclick="spinWheel()">Крутить колесо!</button>
+
+        <!-- Поле с кубиками -->
+                <!-- Игровое поле: 5 неоновых кубиков с графическими значками -->
+        <div id="dice-container" style="display: flex; justify-content: center; gap: 15px; margin: 25px auto; min-height: 60px;">
+            <div class="cube-dice" style="width: 100px; height: 100px; background: #0b1e24; border: 2px solid #15455b; border-radius: 10px; color: #00ffcc; font-size: 92px; font-weight: bold; line-height: 100px; box-shadow: 0 0 10px rgba(0,255,204,0.1); font-family: monospace; user-select: none;">⚀</div>
+            <div class="cube-dice" style="width: 100px; height: 100px; background: #0b1e24; border: 2px solid #15455b; border-radius: 10px; color: #00ffcc; font-size: 92px; font-weight: bold; line-height: 100px; box-shadow: 0 0 10px rgba(0,255,204,0.1); font-family: monospace; user-select: none;">⚀</div>
+            <div class="cube-dice" style="width: 100px; height: 100px; background: #0b1e24; border: 2px solid #15455b; border-radius: 10px; color: #00ffcc; font-size: 92px; font-weight: bold; line-height: 100px; box-shadow: 0 0 10px rgba(0,255,204,0.1); font-family: monospace; user-select: none;">⚀</div>
+            <div class="cube-dice" style="width: 100px; height: 100px; background: #0b1e24; border: 2px solid #15455b; border-radius: 10px; color: #00ffcc; font-size: 92px; font-weight: bold; line-height: 100px; box-shadow: 0 0 10px rgba(0,255,204,0.1); font-family: monospace; user-select: none;">⚀</div>
+            <div class="cube-dice" style="width: 100px; height: 100px; background: #0b1e24; border: 2px solid #15455b; border-radius: 10px; color: #00ffcc; font-size: 92px; font-weight: bold; line-height: 100px; box-shadow: 0 0 10px rgba(0,255,204,0.1); font-family: monospace; user-select: none;">⚀</div>
+        </div>
+
+
+        <!-- Текстовое инфо для вывода стадий анимации -->
+        <div id="dice-quick-result" style="font-family: monospace; font-size: 14px; color: #88aabb; margin: 15px 0; min-height: 20px; letter-spacing: 0.5px;">
+            Кубы готовы к броску...
+        </div>
+        
+       <button id="rollDiceBtn" class="btn" onclick="rollDice()" style="width: max-content !important; margin: 15px auto; display: block;">Бросить кубики!</button>
+
+        <div class="hint"><details class="collapsible-info">
+            <summary>Посмотреть правила</summary>
+            <div align="center" class="content">
+            <p align="center"><h2 align="center"> Комбо</h2></p>
+            <p align="center"><h2 align="center">непересикаются и считаются независимо от положения</h2></p>
+            <p style="text-align: justify; text-align-last: justify; width: 100%; max-width: 400px;">Старший куб - <span style="display: inline-block;">самое&nbsp;высокое&nbsp;значение&nbsp;из&nbsp;хаоса</span></p>
+            <p style="text-align: justify; text-align-last: justify; width: 100%; max-width: 400px;">пара - <span style="display: inline-block;">два&nbsp;одинаковых&nbsp;куба</span></p>
+            <p style="text-align: justify; text-align-last: justify; width: 100%; max-width: 400px;">две пара - <span style="display: inline-block;">два&nbsp;разных&nbsp;пара,&nbsp;одинаковых&nbsp;кубов</span></p>
+            <p style="text-align: justify; text-align-last: justify; width: 100%; max-width: 400px;">тройка - <span style="display: inline-block;">три&nbsp;оденаковых&nbsp;куба</span></p>
+            <p style="text-align: justify; text-align-last: justify; width: 100%; max-width: 400px;">карэ - <span style="display: inline-block;">чечире&nbsp;оденаковых&nbsp;куба </span></p>
+            <p style="text-align: justify; text-align-last: justify; width: 100%; max-width: 400px;">флухаус - <span style="display: inline-block;">пара&nbsp;+&nbsp;тройка</span></p>
+            <p style="text-align: justify; text-align-last: justify; width: 100%; max-width: 400px;">стрит - <span style="display: inline-block;">последовательные&nbsp;числа</span></p>
+            <p style="text-align: justify; text-align-last: justify; width: 100%; max-width: 400px;">япифул — <span style="display: inline-block;">пять одинаковых куба</span></p>
+
+
+            </div></details>
         </div>
     </div>
 
-    <!-- ПОПАП -->
-    <div class="modal-overlay" id="result-modal">
-        <div class="modal-content">
-            <h3 id="modal-title">Результат</h3>
-            <p id="modal-text">Вы выиграли!</p>
-            <button class="modal-close-btn" onclick="closeModal()">Отлично</button>
-        </div>
-    </div>
+</div>
+
+
+
+   
 
     <script>
        // ==================== НАВИГАЦИЯ МЕЖДУ СТРАНИЦАМИ ====================
-function switchPage(pageId, buttonElement) {
-    document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+function showPage(pageId, buttonElement) {
+    // 1. Скрываем все страницы
+    document.querySelectorAll('.page').forEach(page => {
+        page.style.display = 'none';
+        page.classList.remove('active');
+    });
+    
+    // Убираем подсветку у всех кнопок в табах
     document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-    document.getElementById(pageId).classList.add('active');
-    buttonElement.classList.add('active');
+
+    // 2. Находим текущую страницу (id="slots" или id="wheel")
+    const currentPage = document.getElementById(pageId);
+    if (!currentPage) return;
+
+    // 3. Включаем отображение вкладок через flex для обеих страниц
+    if (pageId === 'slots' || pageId === 'wheel') {
+        currentPage.style.display = 'flex'; 
+    } else {
+        currentPage.style.display = 'block';
+    }
+    currentPage.classList.add('active');
+
+    
+    // 4. Подсвечиваем нажатую кнопку
+    if (buttonElement) {
+        buttonElement.classList.add('active');
+    } else {
+        // Если кнопка не передана, ищем её по onclick в HTML
+        const targetBtn = document.querySelector(`button[onclick*="${pageId}"]`);
+        if (targetBtn) targetBtn.classList.add('active');
+    }
+
+    // 5. Перерисовываем линии при возврате на слоты, чтобы они не косили
+    if (pageId === 'slots' && typeof drawDynamicLines === 'function') {
+        setTimeout(drawDynamicLines, 50);
+    }
 }
 
-// ==================== УПРАВЛЕНИЕ ПОПАПОМ ====================
-function showPopup(title, text) {
-    document.getElementById('modal-title').innerText = title;
-    document.getElementById('modal-text').innerText = text;
-    document.getElementById('result-modal').classList.add('active');
-}
 
-function closeModal() {
-    document.getElementById('result-modal').classList.remove('active');
-}
 
 // --- Функция для взвешенного случайного выбора ---
 function getRandomWeighted(itemsArray) {
@@ -1133,7 +1215,9 @@ function initSlots() {
         track.innerHTML = initialHTML;
         reel.appendChild(track);
         container.appendChild(reel);
-    }
+    } setTimeout(() => {
+        drawDynamicLines();
+    }, 150);
 }
 
 function spinSlots() {
@@ -1187,63 +1271,321 @@ function spinSlots() {
     }, maxDuration * 1000 + 100);
 }
 
-function checkSlotWin(reelsData, rowsCount) {
-    if (reelsData.length === 0) return;
-    
-    // 1. Вычисляем индекс центрального ряда
-    const targetRowIndex = Math.floor((rowsCount - 1) / 2);
-    
-    // 2. Собираем символы, которые остановились строго на центральной линии
-    let centerLineSymbols = reelsData.map(reel => reel[targetRowIndex]);
-    
-    // 3. Считаем, сколько БОМБ или ЧЕРЕПОВ на центральной линии
-    let badSymbolsCount = 0;
-    centerLineSymbols.forEach(sym => {
-        if (sym === '💣' || sym === '☠') {
-            badSymbolsCount++;
-        }
-    });
+function drawDynamicLines() {
+    const container = document.getElementById('slot-machine');
+    if (!container) return;
 
-    // 4. ПРОВЕРКА НА НЕУДАЧУ (Опасные символы)
-    if (badSymbolsCount === 1) {
-        // Находим, какой именно символ из двух выпал, чтобы вывести его в текст
-        const foundBad = centerLineSymbols.find(sym => sym === '💣' || sym === '☠');
-        showPopup("Упс!", `${foundBad}`);
-        return; // Выходим из функции, чтобы не проверять другие условия
-    } 
-    else if (badSymbolsCount === 2) {
-        // Находим оба выпавших опасных символа
-        const foundBad = centerLineSymbols.filter(sym => sym === '💣' || sym === '☠').join(' ');
-        showPopup("Ой-ой!", `${foundBad}`);
-        return;
-    } 
-    else if (badSymbolsCount >= 3) {
-        const foundBad = centerLineSymbols.filter(sym => sym === '💣' || sym === '☠').join(' ');
-        showPopup("КРИТИЧЕСКАЯ НЕУДАЧА", `${foundBad}`);
-        return;
+    // 1. Стираем старые линии
+    container.querySelectorAll('.payline-render').forEach(el => el.remove());
+
+    // 2. Находим барабаны
+    const reels = container.querySelectorAll('.reel, [class*="reel"]');
+    if (reels.length === 0) return;
+
+    // Получаем настройки сетки из твоих инпутов
+    const colsInput = document.getElementById('slot-count');
+    const rowsInput = document.getElementById('slot-rows');
+    
+    const cols = colsInput ? (parseInt(colsInput.value) || 3) : reels.length;
+    const rows = rowsInput ? (parseInt(rowsInput.value) || 3) : 3;
+
+    // 3. Измеряем точные физические координаты белого поля
+    const containerRect = container.getBoundingClientRect();
+    const firstReelRect = reels[0].getBoundingClientRect();
+    const lastReelRect = reels[reels.length - 1].getBoundingClientRect();
+
+    const fieldLeft = ((firstReelRect.left - containerRect.left) / containerRect.width) * 100;
+    const fieldRight = ((lastReelRect.right - containerRect.left) / containerRect.width) * 100;
+    const fieldTop = ((firstReelRect.top - containerRect.top) / containerRect.height) * 100;
+    const fieldBottom = ((firstReelRect.bottom - containerRect.top) / containerRect.height) * 100;
+
+    const fieldWidth = fieldRight - fieldLeft;
+    const fieldHeight = fieldBottom - fieldTop;
+
+    const rowHeight = fieldHeight / rows;
+    const colWidth = fieldWidth / cols;
+
+    function createLine(styleOptions) {
+        const line = document.createElement('div');
+        line.className = 'payline-render';
+        line.style.position = 'absolute';
+        line.style.pointerEvents = 'none';
+        line.style.zIndex = styleOptions.zIndex || '9999';
+        Object.assign(line.style, styleOptions.css);
+        container.appendChild(line);
     }
 
-    // 5. ПРОВЕРКА НА ДЖЕКПОТ НА ВСЁ ПОЛЕ (Если опасных символов нет)
-    let allVisibleSymbols = [];
-    reelsData.forEach(reel => {
-        allVisibleSymbols = allVisibleSymbols.concat(reel);
-    });
-    
-    const firstSymbol = allVisibleSymbols[0];
-    const isFullScreenWin = allVisibleSymbols.every(sym => sym === firstSymbol);
-    
-    if (isFullScreenWin) {
-        showPopup("ДЖЕКПОТ НА ВСЁ ПОЛЕ!", `Весь экран заполнен символом: ${firstSymbol}`);
+    function getRowCenterY(rowIndex) {
+        return fieldTop + (rowIndex * rowHeight) + (rowHeight / 2);
+    }
+
+    // НАХОДИМ ЦЕНТРАЛЬНЫЙ РЯД (ДЛЯ ОСОБОЙ ЛИНИИ)
+    const midRowIndex = Math.floor((rows - 1) / 2);
+
+    // --- А. ДИНАМИЧЕСКИЕ ГОРИЗОНТАЛЬНЫЕ ЛИНИИ ДЛЯ КАЖДОГО РЯДА ---
+    for (let i = 0; i < rows; i++) {
+        const yPos = getRowCenterY(i);
+        
+        if (i === midRowIndex) {
+            // Центральная ОСОБАЯ линия (Неоновый аква-цвет)
+            createLine({
+                zIndex: '10000',
+                css: { 
+                    left: `${fieldLeft}%`, width: `${fieldWidth}%`, height: '4px', background: '#00ffcc', 
+                    top: `calc(${yPos}% - 2px)`,
+                    boxShadow: '0 0 8px #00ffcc, 0 0 12px #00ffcc'
+                }
+            });
+        } else {
+            // Все остальные горизонтальные линии (Обычные красные)
+            createLine({
+                css: { 
+                    left: `${fieldLeft}%`, width: `${fieldWidth}%`, height: '2px', background: '#ff4444', 
+                    top: `calc(${yPos}% - 1px)`,
+                    opacity: '0.7'
+                }
+            });
+        }
+    }
+
+       // --- Б. КОСЫЕ ЛИНИИ (Включаются ТОЛЬКО на нечётной сетке по ТЗ) ---
+    if (rows % 2 !== 0) {
+        const startX = fieldLeft + (colWidth / 2);
+        const endX = fieldRight - (colWidth / 2);
+        const startY = fieldTop + (rowHeight / 2);
+        const endY = fieldBottom - (rowHeight / 2);
+
+        const wPx = containerRect.width;
+        const hPx = containerRect.height;
+        const dx = (endX - startX) * (wPx / 100);
+        const dy = (endY - startY) * (hPx / 100);
+        const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        // Косая линия ＼
+        createLine({
+            zIndex: '9998',
+            css: {
+                left: `${startX}%`,
+                top: `${startY}%`,
+                width: `${distance}px`,
+                height: '2px',
+                background: '#447799',
+                transformOrigin: 'top left',
+                transform: `rotate(${angle}deg)`,
+                opacity: '0.6'
+            }
+        });
+
+        // Косая линия ／
+        createLine({
+            zIndex: '9998',
+            css: {
+                left: `${startX}%`,
+                top: `${endY}%`,
+                width: `${distance}px`,
+                height: '2px',
+                background: '#447799',
+                transformOrigin: 'top left',
+                transform: `rotate(${-angle}deg)`,
+                opacity: '0.6'
+            }
+        });
     }
 }
+// НАСТРОЙКИ СТОИМОСТИ И ТИПА ВЫИГРЫШЕЙ ПО ТЗ
+const PRIZE_SETTINGS = {
+    '🍒': { count3: { type: 'add', val: 5 } },
+    '🍋': { count3: { type: 'add', val: 10 } },
+    '🍇': { count3: { type: 'add', val: 20 } },
+    '🍏': { count3: { type: 'add', val: 20 } },
+    '🌮': { count3: { type: 'mult_stack', val: 2, repeatBonus: 1 } }, // х2 Стак, повтор +1
+    '💎': { 
+        count2: { type: 'mult_stack', val: 5, repeatBonus: 5 }, // х5 Стак
+        count3: { type: 'mult_stack', val: 10, repeatBonus: 5 } // х10 Стак
+    },
+    '173': { 
+        count2: { type: 'mult_inv', val: 10, repeatBonus: 10 }, // х10 Инвентарь
+        count3: { type: 'mult_inv', val: 10, repeatBonus: 10 }  // х10 Инвентарь
+    }
+};
+
+function checkSlotWin(reelsData, rowsCount) {
+    const logBox = document.getElementById('slot-log');
+    if (!logBox) return;
+    logBox.innerHTML = ''; 
+
+    const colsCount = reelsData.length;
+    if (colsCount === 0 || rowsCount === 0) return;
+
+    // 1. Сбор всех линий
+    const lines = {};
+    for (let r = 0; r < rowsCount; r++) {
+        lines[`Ряд ${r + 1}`] = Array.from({length: colsCount}, (_, c) => reelsData[c][r]);
+    }
+    if (rowsCount % 2 !== 0) {
+        lines['Косая ＼'] = Array.from({length: colsCount}, (_, c) => reelsData[c][Math.min(c, rowsCount - 1)]);
+        lines['Косая ／'] = Array.from({length: colsCount}, (_, c) => reelsData[c][Math.max(0, rowsCount - 1 - c)]);
+    }
+
+    // ТРИ НЕЗАВИСИМЫХ СЧЕТЧИКА ПО ТЗ
+    let totalPoints = 0;
+    let finalStackMult = 1;
+    let finalInvMult = 1;
+
+    let activeMultipliers = {}; 
+    let htmlLog = '<div style="display:flex; flex-direction:column; gap:8px;">';
+
+    // Индекс центральной (главной) линии
+    const midRowIndex = Math.floor((rowsCount - 1) / 2);
+    const mainLineName = `Ряд ${midRowIndex + 1}`;
+
+    // 2. СНАЧАЛА СЧИТАЕМ ДЕБАФЫ НА ГЛАВНОЙ ЛИНИИ
+    if (lines[mainLineName]) {
+        const mainSymbols = lines[mainLineName];
+        let bombCount = mainSymbols.filter(s => s === '💣').length;
+        let skullCount = mainSymbols.filter(s => s === '☠').length;
+
+        if (bombCount > 0 || skullCount > 0) {
+            htmlLog += `<div style="color:#ff4444; font-weight:bold; border-bottom:1px dashed #ff4444; padding-bottom:5px; margin-bottom:5px;">💀 Опасности на главной линии:</div>`;
+        }
+
+        // Расчет для Бомб
+        if (bombCount === 1) {
+            totalPoints -= 10;
+            htmlLog += `<div style="color:#ffaa00;">💣 1 Бомба: Очки -10</div>`;
+        } else if (bombCount === 2) {
+            finalStackMult /= 2;
+            htmlLog += `<div style="color:#ffaa00;">💣 2 Бомбы: Множитель Стака /2</div>`;
+        } else if (bombCount >= 3) {
+            finalStackMult = 0;
+            htmlLog += `<div style="color:#ff4444; font-weight:bold;">💣 3 Бомбы: Множитель Стака ОБНУЛЕН (-СТАК)</div>`;
+        }
+
+        // Расчет для Черепов
+        if (skullCount === 1) {
+            finalStackMult /= 2;
+            htmlLog += `<div style="color:#ffaa00;">☠ 1 Череп: Множитель Стака /2</div>`;
+        } else if (skullCount === 2) {
+            finalStackMult = 0;
+            htmlLog += `<div style="color:#ffaa00; font-weight:bold;">☠ 2 Черепа: Множитель Стака ОБНУЛЕН (-СТАК)</div>`;
+        } else if (skullCount >= 3) {
+            finalInvMult = 0;
+            htmlLog += `<div style="color:#ff4444; font-weight:bold;">☠ 3 Черепа: Множитель Инвентаря ОБНУЛЕН (-ИНВЕНТАРЬ)</div>`;
+        }
+    }
+
+    // 3. СКАНИРОВАНИЕ КОМБО НА ВСЕХ ЛИНИЯХ
+    for (let lineName in lines) {
+        const symbols = lines[lineName];
+        if (symbols.length < 2) continue;
+
+                // Бронебойная очистка элементов от HTML-тегов картинок
+        function cleanSym(s) {
+            if (!s) return '';
+            const str = String(s).trim();
+            if (str.includes('<img')) {
+                const match = str.match(/alt=["']([^"']+)["']/);
+                if (match) return match[1].trim();
+            }
+            return str;
+        }
+
+        const first2 = symbols.slice(0, 2).map(cleanSym);
+        const first3 = symbols.slice(0, 3).map(cleanSym);
+        
+        // Исправленная и точная проверка одинаковости символов на линии
+        const isCombo3 = first3.length === 3 && first3.every(s => s === first3[0] && s !== '');
+        const isCombo2 = first2.length === 2 && first2.every(s => s === first2[0] && s !== '');
+        
+        let targetSymbol = null;
+        let comboType = null;
+        let countText = "";
+
+        if (isCombo3 && PRIZE_SETTINGS[first3[0]]?.count3) {
+            targetSymbol = first3[0];
+            comboType = PRIZE_SETTINGS[targetSymbol].count3;
+            countText = "3x";
+        } else if (isCombo2 && PRIZE_SETTINGS[first2[0]]?.count2) {
+            targetSymbol = first2[0];
+            comboType = PRIZE_SETTINGS[targetSymbol].count2;
+            countText = "2x";
+        }
+
+
+        if (comboType) {
+            if (comboType.type === 'add') {
+                totalPoints += comboType.val;
+                htmlLog += `<div><b style="color:#00ffcc;">[${lineName}]:</b> ${countText} ${targetSymbol} <span style="color:#00ffcc;">+${comboType.val} очк.</span></div>`;
+            } else if (comboType.type === 'mult_stack') {
+                // Множитель стака (Тако, Кристаллы)
+                if (activeMultipliers[targetSymbol]) {
+                    finalStackMult += comboType.repeatBonus;
+                    htmlLog += `<div><b style="color:#ffcc00;">[${lineName}]:</b> Повтор ${countText} ${targetSymbol} <span style="color:#ffcc00;">(+${comboType.repeatBonus} к Стак)</span></div>`;
+                } else {
+                    finalStackMult *= comboType.val;
+                    activeMultipliers[targetSymbol] = true;
+                    htmlLog += `<div><b style="color:#ffcc00;">[${lineName}]:</b> ${countText} ${targetSymbol} <span style="color:#ffcc00;">(x${comboType.val} Стак)</span></div>`;
+                }
+            } else if (comboType.type === 'mult_inv') {
+                // Множитель инвентаря (173)
+                if (activeMultipliers[targetSymbol]) {
+                    finalInvMult += comboType.repeatBonus;
+                    htmlLog += `<div><b style="color:#ff44aa;">[${lineName}]:</b> Повтор ${countText} ${targetSymbol} <span style="color:#ff44aa;">(+${comboType.repeatBonus} к Инв)</span></div>`;
+                } else {
+                    finalInvMult *= comboType.val;
+                    activeMultipliers[targetSymbol] = true;
+                    htmlLog += `<div><b style="color:#ff44aa;">[${lineName}]:</b> ${countText} ${targetSymbol} <span style="color:#ff44aa;">(x${comboType.val} Инв)</span></div>`;
+                }
+            }
+        }
+    }
+
+    // 4. ПРОВЕРКА НА ДЖЕКПОТ НА ВСЁ ПОЛЕ (х50 инвентаря)
+    let allVisibleSymbols = [];
+    reelsData.forEach(reel => { allVisibleSymbols = allVisibleSymbols.concat(reel); });
+    if (allVisibleSymbols.length > 0) {
+        const firstSymbol = allVisibleSymbols[0];
+        const isFullScreenWin = allVisibleSymbols.every(sym => sym === firstSymbol);
+        if (isFullScreenWin && !['💣', '☠'].includes(firstSymbol)) {
+            finalInvMult *= 50; // Умножаем инвентарь на 50 по правилам джекпота
+            htmlLog += `<div style="background:rgba(255,204,0,0.1); border:1px solid #ffcc00; padding:5px; color:#ffcc00; font-weight:bold; margin-top:5px; text-align:center;">🎰 ДЖЕКПОТ НА ВСЁ ПОЛЕ: x50 к Инвентарю!</div>`;
+        }
+    }
+
+    htmlLog += '</div>';
+
+    // 5. ОТРЕНДЕРЕННЫЙ ФИНАЛЬНЫЙ ЭКРАН ВЫПЛАТ
+    let resultHTML = `
+        <div style="margin-bottom:12px; font-size:12px; color:#88aabb;">Лог событий:</div>
+        ${htmlLog}
+        <hr style="border:0; border-top:2px dashed #15455b; margin:12px 0;">
+        <div style="background:rgba(0,255,204,0.03); border:1px solid #15455b; padding:12px; border-radius:6px; display:flex; flex-direction:column; gap:8px;">
+            <div style="font-size:11px; color:#88aabb; letter-spacing:1px;">ИТОГИ ВРАЩЕНИЯ:</div>
+            <div style="font-size:15px; color:#ffffff;">Чистые очки: <span style="color:#00ffcc; font-weight:bold;">${totalPoints}</span></div>
+            <div style="font-size:15px; color:#ffffff;">Множитель СТАКА: <span style="color:#ffcc00; font-weight:bold;">x${finalStackMult}</span></div>
+            <div style="font-size:15px; color:#ffffff;">Множитель ИНВЕНТАРЯ: <span style="color:#ff44aa; font-weight:bold;">x${finalInvMult}</span></div>
+        </div>
+    `;
+
+    logBox.innerHTML = resultHTML;
+}
+;
+
 
 
 // ==================== ЛОГИКА КОЛЕСА ====================
 let parsedWheelItems = []; 
 let currentRotation = 0;
 let isWheelSpinning = false; // Защита от спама кнопкой колеса
-const canvas = document.getElementById('wheel-canvas');
-const ctx = canvas.getContext('2d');
+// ИСПРАВЛЕННЫЙ БЕЗОПАСНЫЙ КУСОК (Строка ~894)
+const canvas = document.getElementById('wheelCanvas');
+const ctx = canvas ? canvas.getContext('2d') : null;
+
+if (!canvas || !ctx) {
+    console.error("КРИТИЧЕСКАЯ ОШИБКА: Холст wheelCanvas не найден в HTML!");
+}
+
 
 function initWheel() {
     if (isWheelSpinning) return;
@@ -1300,43 +1642,238 @@ function spinWheel() {
     if (isWheelSpinning || parsedWheelItems.length === 0) return;
     isWheelSpinning = true;
     
-    const btn = document.getElementById('spin-wheel-btn');
-    btn.disabled = true;
+    // Замени строку 960 на этот безопасный поиск кнопки:
+const spinBtn = document.getElementById('spinButton') || document.querySelector('button[onclick*="spinWheel"]');
+if (spinBtn) {
+    spinBtn.disabled = true;
+}
+
     
     const extraDegrees = Math.floor(3600 + Math.random() * 360);
     currentRotation += extraDegrees;
     canvas.style.transform = `rotate(${currentRotation}deg)`;
     
     setTimeout(() => {
-        btn.disabled = false;
+               const finalSpinBtn = document.getElementById('spinButton') || document.getElementById('spin-wheel') || document.querySelector('button[onclick*="spinWheel"]');
+        if (finalSpinBtn) {
+            finalSpinBtn.disabled = false;
+        }
+
         isWheelSpinning = false;
         
-        const actualDegrees = currentRotation % 360;
-        let pointerAngle = (360 - actualDegrees + 270) % 360;
-        let pointerRad = (pointerAngle * Math.PI) / 180;
+                // 1. ИСПРАВЛЕННАЯ МАТЕМАТИКА УГЛОВ (СТРЕЛКА СТРОГО НА 12 ЧАСАХ)
+        // Переводим текущий угол вращения колеса в диапазон от 0 до 360 градусов
+        const normalizedDegrees = (currentRotation % 360 + 360) % 360;
+        
+        // Так как стрелка сверху (на 270 градусах), а canvas считает от 0 (3 часа) против часовой стрелки при обратном расчете:
+        // Вычисляем точный угол, который оказался прямо под верхней стрелкой
+        const targetAngleRad = ((360 - normalizedDegrees + 270) % 360) * Math.PI / 180;
+
         const totalWeight = parsedWheelItems.reduce((sum, item) => sum + item.weight, 0);
         
         let accumulatedAngle = 0;
         let winningIndex = 0;
+
         for (let i = 0; i < parsedWheelItems.length; i++) {
             const anglePerSegment = (2 * Math.PI) * (parsedWheelItems[i].weight / totalWeight);
-            if (pointerRad >= accumulatedAngle && pointerRad < accumulatedAngle + anglePerSegment) {
+            
+            // Проверяем, попал ли радиальный угол стрелки в текущий сектор
+            if (targetAngleRad >= accumulatedAngle && targetAngleRad < accumulatedAngle + anglePerSegment) {
                 winningIndex = i;
                 break;
             }
             accumulatedAngle += anglePerSegment;
         }
-        
+
+        // ПОДСТАВЛЯЕМ ПРАВИЛЬНУЮ ПЕРЕМЕННУЮ ВЫИГРЫША ПО ТЗ
         const winner = parsedWheelItems[winningIndex];
-        showPopup("Победитель определен!", winner.name);
+        const wheelLog = document.getElementById('wheel-log');
         
-        if (document.getElementById('elimination-mode').checked) {
+        if (wheelLog && winner) {
+            wheelLog.innerHTML = `
+                <div style="border-left:3px solid #ffcc00; padding-left:8px; margin-bottom:12px;">
+                    <b style="color:#ffcc00;">ВЫПАВШИЙ СЕКТОР:</b><br>
+                    <span style="font-size: 18px; color: #ffffff; font-weight: bold;">${winner.name}</span>
+                </div>
+                <div style="background:rgba(255,204,0,0.05); border:1px solid #15455b; padding:10px; border-radius:6px; font-size:12px; color:#88aabb; margin-top:10px;">
+                    🎉 Награда успешно зафиксирована в мониторе!
+                </div>
+            `;
+        }
+
+        // РЕЖИМ ВЫБЫВАНИЯ (Исправлено ..name вместо .name)
+        if (document.getElementById('elimination-mode')?.checked) {
             parsedWheelItems.splice(winningIndex, 1);
             document.getElementById('wheel-items').value = parsedWheelItems.map(item => `${item.name}:${item.weight}`).join('\n');
-            initWheel();
+            if (typeof initWheel === 'function') {
+                initWheel();
+            }
         }
     }, 4000);
 }
+
+// ==================== ЛОГИКА РЕЖИМА КУБОВ ПО ТЗ ====================
+
+// Настройки наград кубов (очки + множители для счетчиков)
+const DICE_COMBOS = {
+    'yapiful':    { name: 'Япифул (5 одинаковых)',  points: 20, mult: 5.0 },
+    'four':       { name: 'Каре (4 одинаковых)',     points: 16,  mult: 3.0 },
+    'fullhouse':  { name: 'Фулхаус (3 + 2)',        points: 14,  mult: 4.5 },
+    'straight':   { name: 'Стрит (Последовательность)', points: 10, mult: 4.5 },
+    'three':      { name: 'Тройка (3 одинаковых)',   points: 8,  mult: 2.2 },
+    'two_pairs':  { name: 'Две пары',               points: 8,  mult: 1.6 },
+    'pair':       { name: 'Пара',                   points: 5,  mult: 1.2 },
+    'high_card':  { name: 'Старший кубик',          points: 0,   mult: 1.0 }
+};
+
+// Карта соответствия чисел и графических костей
+const DICE_ICONS = {
+    1: '⚀', 2: '⚁', 3: '⚂', 4: '⚃', 5: '⚄', 6: '⚅'
+};
+
+let isDiceRolling = false;
+
+// 1. ГЛАВНАЯ ФУНКЦИЯ БРОСКА И АНИМАЦИИ МЕРЦАНИЯ КУБОВ
+function rollDice() {
+    if (isDiceRolling) return;
+    isDiceRolling = true;
+
+    const rollBtn = document.getElementById('rollDiceBtn');
+    if (rollBtn) rollBtn.disabled = true;
+
+    // Сброс всех счетчиков и плашки
+    document.getElementById('dice-stat-points').innerText = "0";
+    document.getElementById('dice-stat-mult').innerText = "x0";
+    document.getElementById('dice-stat-total').innerText = "0";
+    document.getElementById('dice-stat-combo-name').innerHTML = 'Комбинация: <span style="color: #88aabb; font-weight: bold;">...</span>';
+
+    const diceElements = document.querySelectorAll('.cube-dice');
+    const quickResult = document.getElementById('dice-quick-result');
+    if (quickResult) quickResult.innerHTML = '<span style="color: #00ffcc; font-style: italic;">Кубики перемешиваются...</span>';
+
+    let iterations = 0;
+    const maxIterations = 15;
+    
+    const interval = setInterval(() => {
+        diceElements.forEach(el => {
+            const randomVal = Math.floor(Math.random() * 6) + 1;
+            el.innerText = DICE_ICONS[randomVal];
+            el.style.transform = `translate(${Math.random() * 4 - 2}px, ${Math.random() * 4 - 2}px)`;
+        });
+        iterations++;
+
+        if (iterations >= maxIterations) {
+            clearInterval(interval);
+            
+            const finalValues = [];
+            diceElements.forEach(el => {
+                const val = Math.floor(Math.random() * 6) + 1;
+                el.innerText = DICE_ICONS[val];
+                el.style.transform = 'none';
+                finalValues.push(val);
+            });
+
+            // Математический расчет запускается ТУТ, сразу после остановки костей
+            checkDiceWin(finalValues, rollBtn, quickResult);
+        }
+    }, 80);
+}
+
+// 2. МАТЕМАТИЧЕСКОЕ ЯДРО (РАСПОЗНАВАНИЕ ПОКЕРА НА КОСТЯХ ПО ВСЕМУ ПОЛЮ)
+function checkDiceWin(diceValues, rollBtn, quickResult) {
+    const ptsEl = document.getElementById('dice-stat-points');
+    const multEl = document.getElementById('dice-stat-mult');
+    const totalEl = document.getElementById('dice-stat-total');
+
+    const diceSum = diceValues.reduce((a, b) => a + b, 0);
+    const maxDice = Math.max(...diceValues);
+
+    // Полный сканирование всех повторов без учета положения кубов
+    const counts = { 1:0, 2:0, 3:0, 4:0, 5:0, 6:0 };
+    diceValues.forEach(x => counts[x]++);
+    const countValues = Object.values(counts).sort((a, b) => b - a);
+
+    let detectedComboKey = 'high_card';
+
+    // Проверка на стрит (любое положение, главное чтобы собрались в 12345 или 23456)
+    const sortedStr = [...diceValues].sort((a, b) => a - b).join('');
+    const isStraight = (sortedStr === '12345' || sortedStr === '23456');
+
+    // Иерархия комбо
+    if (countValues[0] === 5) detectedComboKey = 'yapiful';
+    else if (countValues[0] === 4) detectedComboKey = 'four';
+    else if (countValues[0] === 3 && countValues[1] === 2) detectedComboKey = 'fullhouse';
+    else if (isStraight) detectedComboKey = 'straight';
+    else if (countValues[0] === 3) detectedComboKey = 'three';
+    else if (countValues[0] === 2 && countValues[1] === 2) detectedComboKey = 'two_pairs';
+    else if (countValues[0] === 2) detectedComboKey = 'pair';
+
+    const combo = DICE_COMBOS[detectedComboKey];
+
+    // ЗАПУСК ПОШАГОВОЙ RPG-АНИМАЦИИ СЧЕТЧИКОВ
+    let currentPoints = 0;
+    let step = 0;
+
+    // СТАДИЯ 1: Бежит сумма самих кубиков один за другим
+    const sumInterval = setInterval(() => {
+        if (step < diceValues.length) {
+            currentPoints += diceValues[step];
+            ptsEl.innerText = currentPoints;
+            totalEl.innerText = currentPoints; // Временный итог равен текущей сумме костей
+            
+            if (quickResult) {
+                quickResult.innerHTML = `Подсчет кубов: <span style="font-size:16px; vertical-align:middle; color:#00ffcc;">${DICE_ICONS[diceValues[step]]}</span> (+${diceValues[step]} очк.)`;
+            }
+            step++;
+        } else {
+            clearInterval(sumInterval);
+            
+            // СТАДИЯ 2: Прибавляем очки за комбо через 500мс
+            setTimeout(() => {
+                let extraPoints = combo.points;
+                if (detectedComboKey === 'high_card') {
+                    extraPoints = maxDice; // Если комбо нет, бонус — старший кубик
+                }
+
+                let finalPoints = currentPoints + extraPoints;
+                ptsEl.innerText = finalPoints; // Счетчик "Очки" вырос
+
+                const comboNameEl = document.getElementById('dice-stat-combo-name');
+                if (comboNameEl) {
+                    if (detectedComboKey === 'high_card') {
+                        comboNameEl.innerHTML = `Комбинация: <span style="color:#ffffff; font-weight:bold;">${combo.name} (${DICE_ICONS[maxDice]})</span>`;
+                    } else {
+                        comboNameEl.innerHTML = `Комбинация: <span style="color:#ffcc00; font-weight:bold; text-shadow: 0 0 5px rgba(255,204,0,0.2);">${combo.name}</span>`;
+                    }
+                }
+
+                if (quickResult) {
+                    quickResult.innerHTML = `Засчитано: <span style="color:#ffcc00; font-weight:bold;">${combo.name}</span> (+${extraPoints} к Очкам)`;
+                }
+
+                // СТАДИЯ 3: Выкатываем Множитель комбо и финальный Итог еще через 700мс
+                setTimeout(() => {
+                    multEl.innerText = `x${combo.mult}`; // Выставляем множитель
+                    
+                    let absoluteFinal = Math.round(finalPoints * combo.mult);
+                    totalEl.innerText = absoluteFinal; // Выставляем Итого
+                    totalEl.style.color = '#00ffcc';
+                    
+                    if (quickResult) {
+                        quickResult.innerHTML = `🏆 Сводка: Очки ${finalPoints} x Множитель ${combo.mult} = <span style="color:#00ffcc; font-weight:bold;">${absoluteFinal} очк.</span>`;
+                    }
+
+                    // Полностью освобождаем кнопку
+                    isDiceRolling = false;
+                    if (rollBtn) rollBtn.disabled = false;
+                }, 700);
+
+            }, 500);
+        }
+    }, 250);
+}
+
+
 
 // Стартовый запуск игр
 initSlots();
