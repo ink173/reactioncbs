@@ -1513,7 +1513,7 @@ function openCloverPopup() {
     const selectedOptions = shuffled.slice(0, 3);
     
     // Генерируем случайный бонус от 5 до 25
-    const randomBonus = Math.floor(Math.random() * (25 - 5 + 1)) + 5;
+    const randomBonus = Math.floor(Math.random() * (30 - 5 + 1)) + 5;
     
     // Генерируем случайное число лепестков для красивого текста
     const petals = Math.floor(Math.random() * (7 - 4 + 1)) + 4; 
@@ -1620,7 +1620,7 @@ function openExplosionPopup() {
     const shuffled = dangerPool.sort(() => 0.5 - Math.random());
     const selectedOptions = shuffled.slice(0, 2); // Берем ровно два
     
-    const randomBonus = Math.floor(Math.random() * (25 - 5 + 1)) + 5;
+    const randomBonus = Math.floor(Math.random() * (40 - 5 + 1)) + 5;
     const descEl = document.getElementById('explosion-popup-desc');
     if (descEl) descEl.innerHTML = `гдето взрыв? вы Окутаны...<span style="color:#ffcc00; font-weight:bold;">${randomBonus}</span> гнелыми лепестками... или спорами.`;
     
@@ -1660,7 +1660,7 @@ function openExplosionPopup() {
             // Пишем в лог
             const logEl = document.getElementById('slot-log') || document.querySelector('.html-log');
             if (logEl) {
-                logEl.innerHTML += `<div style="color:#ff3300; font-weight:bold; margin-top:5px;">💥 Пророчество! Шанс выпадения ${symbol} увеличен на +${randomBonus}!</div>`;
+                logEl.innerHTML += `<div style="color:#ff3300; font-weight:bold; margin-top:5px;">💥 шанс ${symbol} увеличен на +${randomBonus}!</div>`;
             }
             
             document.getElementById('explosion-popup').style.display = 'none';
@@ -1864,7 +1864,7 @@ for (let lineName in lines) {
     let countSkulls = cleanedSymbols.filter(s => s.includes('☠')).length;
     
     if (countClovers === 2 && countSkulls === 1) {
-        htmlLog += `<div><b style="color:#ff3300;">[${lineName}]:</b> 🍀☠🍀 <span style="color:#ff3300;">В игру вступает ВЗРЫВ (💥:150)!</span></div>`;
+        htmlLog += `<div><b style="color:#ff3300;">[${lineName}]:</b> 🍀☠🍀 <span style="color:#ff3300;">Веет затхлостью, гнилью...</span></div>`;
         
         // Вызываем функцию безопасного добавления символа в инпут
         if (typeof addSymbolToWeightsInput === 'function') {
