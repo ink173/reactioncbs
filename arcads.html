@@ -1713,7 +1713,7 @@ if (lines[mainLineName]) {
         htmlLog += `<div><b style="color:#ff3333;">[Опасность]:</b> Выпала 1 бомба! <span style="color:#ff3333;">-10 очк.</span></div>`;
     } else if (bombCount === 2) {
         finalStackMult /= 2;
-        htmlLog += `<div><b style="color:#ff3333;">[Опасность]:</b> Выпало 2 бомбы! <span style="color:#ff3333;">Множитель СТAКА / 2</span></div>`;
+        htmlLog += `<div><b style="color:#ff3333;">[Опасность]:</b> Выпало 2 бомбы! <span style="color:#ff3333;">Распил СТAКА / 2</span></div>`;
     } else if (bombCount >= 3) {
         finalStackMult = 0;
         htmlLog += `<div><b style="color:#ff1111;">[ВЗРЫВ!]:</b> 3 бомбы на линии! <span style="color:#ff1111;">СТAК СГОРЕЛ (x0)</span></div>`;
@@ -1733,8 +1733,8 @@ if (lines[mainLineName]) {
 
     // --- 3. ВЫВОД КРАСИВЫХ ЛОГОВ И МАТЕМАТИКА ДЛЯ ВЗРЫВОВ 💥 ---
     if (explosionCount === 2) {
-        totalPoints -= 10;
-        htmlLog += `<div><b style="color:#ff5500;">[Опасность]:</b> 2 взрыва на линии! <span style="color:#ff5500;">-10 очк.</span></div>`;
+        totalPoints -= 30;
+        htmlLog += `<div><b style="color:#ff5500;">[Опасность]:</b> 2 взрыва на линии! <span style="color:#ff5500;">-30 очк.</span></div>`;
     } else if (explosionCount >= 3) {
         htmlLog += `<div><b style="color:#ff1111;">[КАТАСТРОФА!]:</b> 3 взрыва! <span style="color:#ff1111;">Запуск Темного Пророчества...</span></div>`;
         setTimeout(() => {
@@ -1868,7 +1868,7 @@ for (let lineName in lines) {
         
         // Вызываем функцию безопасного добавления символа в инпут
         if (typeof addSymbolToWeightsInput === 'function') {
-            addSymbolToWeightsInput('💥', 150,',');
+            addSymbolToWeightsInput('💥', 333,',');
         }
         continue; // Пропускаем линию
     }
