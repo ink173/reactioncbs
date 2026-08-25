@@ -1506,7 +1506,7 @@ function checkSlotWin(reelsData, rowsCount) {
 
 function openCloverPopup() {
     // 1. Собираем все доступные символы из твоих настроек игры
-    const allSymbols = Object.keys(PRIZE_SETTINGS).filter(sym => sym !== '💣' && sym !== '☠' && sym !== '🍀');
+    const allSymbols = Object.keys(PRIZE_SETTINGS).filter(sym => sym !== '💣' && sym !== '☠');
     
     // Перемешиваем и выбираем 3 случайных уникальных символа
     const shuffled = allSymbols.sort(() => 0.5 - Math.random());
