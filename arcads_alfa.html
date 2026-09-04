@@ -58,7 +58,7 @@ function t_onFuncLoad(funcName,okFunc,time) {if(typeof window[funcName]==='funct
     z-index: 99 !important;
     margin-top: 100px !important; /* Отступ от липкой шапки */
     margin-bottom: 50px !important; /* Отступ перед подвалом */
-    min-height: 800px !important; /* Фиксированное место под игру */
+   min-height: auto !important; /* Фиксированное место под игру */
     width: 100% !important;
     box-sizing: border-box !important;
 }
@@ -98,36 +98,51 @@ body {
         }
 
         /* --- НАВИГАЦИЯ --- */
-        .nav-tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 30px;
-        }
-        .tab-btn {
-            background: #124;
-            color: #aaa;
-            border: 2px solid #444;
-            padding: 12px 24px;
-            font-size: 18px;
-            font-weight: bold;
-            cursor: pointer;
-            border-radius: 8px;
-            transition: 0.3s;
-        }
-        .tab-btn.active {
-            background: var(--primary);
-            color: var(--light);
-            border-color: var(--accent);
-        }
-        .page {
-            display: none;
-            width: 100%;
-            max-width: 600px;
-        }
-        .page.active {
-            display: block;
+.nav-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    
+}
+.tab-btn {
+    background: #124;
+    color: #aaa;
+    border: 2px solid #444;
+    padding: 12px 24px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+.tab-btn.active {
+    background: var(--primary);
+    color: var(--light);
+    border-color: var(--accent);
+}
+/* --- ПРОСТЫЕ СТРАНИЦЫ (БЕЗ ЦЕНТРИРОВАНИЯ) --- */
+.page {
+    display: none;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+.page.active {
+    display: block;
+}
+#slots.page.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#wheel.page.active,
+#dice.page.active {
+    display: block;
+}
 
-        }
 
         /* --- ОБЩИЕ СТИЛИ --- */
         .section {
@@ -422,6 +437,9 @@ body {
     transform: scale(1.05);
     background: rgba(255,255,255,0.1);
 }
+
+/* --- Экраны --- */
+
 
 </style>
 
@@ -1009,19 +1027,7 @@ backface-visibility: hidden;
             <p align="center">==================================</p>
             </div></details>
         </div>
-         <div class="row-controls">
-                    <div>
-                        <label>Барабанов (ширина):</label>
-                        <input type="number" id="slot-count" value="3" min="1" max="6">
-                    </div>
-                    <div>
-                        <label>Рядов (высота):</label>
-                        <input type="number" id="slot-rows" value="3" min="1" max="5">
-                    </div>
-                    
-            </div>
-            
-
+         
     </div>
     
     
@@ -1058,14 +1064,16 @@ backface-visibility: hidden;
         <div id="slot-sidebar-results" style="width: 320px; min-width: 320px; background: #0b1e24; border: 2px solid #15455b; border-radius: 12px; padding: 20px; color: #ffffff; font-family: monospace; box-shadow: 0 8px 24px rgba(0,0,0,0.5); text-align: left; box-sizing: border-box;">
             <h3 style="color: #00ffcc; border-bottom: 2px solid #15455b; padding-bottom: 10px; margin-top: 0; text-transform: uppercase; letter-spacing: 1px; font-size: 16px;">Монитор очков</h3>
             
-            <div id="slot-log">
-                <span style="color: #557788; font-style: italic; font-size: 13px;">Ожидание запуска барабанов...</span>
-            </div>
+                <div id="slot-log">
+                    <span style="color: #557788; font-style: italic; font-size: 13px;">Ожидание запуска барабанов...</span>
+                </div>
+
         </div>
 
-    <!-- Контейнер для нашего RPG JS кода -->
-    <div id="rpg-settings-anchor"></div>
-</div>
+            <!-- Контейнер для нашего RPG JS кода -->
+            <div id="rpg-settings-anchor"></div>
+            
+        </div>
 
         
 
@@ -1077,7 +1085,7 @@ backface-visibility: hidden;
     <!-- СТРАНИЦА 2: КОЛЕСО ФОРТУНЫ -->
     
 
-<div id="wheel" class="page" style="display: none; text-align: center; max-width: 1000px; margin: 20px auto; padding: 0 15px; box-sizing: border-box;">
+<div id="wheel" class="page">
 
     
     <!-- ЛЕВАЯ КОЛОНКА (Оригинальная карточка игры) -->
@@ -1126,8 +1134,8 @@ backface-visibility: hidden;
 
 </div> 
 
-<!-- СТРАНИЦА КУБОВ С 3 СЧЕТЧИКАМИ НАВЕРХУ -->
-<div id="dice" class="page" style="display: none; text-align: center; max-width: 600px; margin: 20px auto; padding: 0 15px; box-sizing: border-box;">
+<!-- СТРАНИЦА КУБОВ  -->
+<div id="dice" class="page" >
     
     <div class="section" style="width: 100%; margin: 0 auto; text-align: center; box-sizing: border-box;">
         <h2>Покер на костях</h2>
@@ -1200,7 +1208,7 @@ backface-visibility: hidden;
    
 
     <script>
-  // ============================================================
+// ============================================================
 // SLOT MACHINE — FULLY FIXED (С КНОПКАМИ ДЛЯ КЛЕВЕРА И СЕРДЦА)
 // ============================================================
 (function () {
@@ -1242,26 +1250,36 @@ backface-visibility: hidden;
         return match ? match[1].trim() : String(raw).trim();
     }
 
-    /* ============================================================
-    3. NAVIGATION (page switcher)
-    ============================================================ */
-    window.showPage = function (pageId, buttonElement) {
-        document.querySelectorAll('.page').forEach((page) => {
-            page.style.display = 'none';
-            page.classList.remove('active');
-        });
-        document.querySelectorAll('.tab-btn').forEach((btn) => btn.classList.remove('active'));
+// ============================================================
+// 3. NAVIGATION (page switcher) — ИСПРАВЛЕННАЯ
+// ============================================================
+window.showPage = function (pageId, buttonElement) {
+    console.log('📄 Переключение на страницу:', pageId);
+    
+    // Убираем active у всех страниц
+    document.querySelectorAll('.page').forEach((page) => {
+        page.classList.remove('active');
+    });
+    
+    // Убираем active у всех кнопок
+    document.querySelectorAll('.tab-btn').forEach((btn) => btn.classList.remove('active'));
 
-        const page = document.getElementById(pageId);
-        if (!page) return;
-        page.style.display = (pageId === 'slots' || pageId === 'wheel') ? 'flex' : 'block';
-        page.classList.add('active');
+    // Показываем нужную страницу
+    const page = document.getElementById(pageId);
+    if (!page) {
+        console.warn('⚠️ Страница не найдена:', pageId);
+        return;
+    }
+    page.classList.add('active'); // ← добавляем класс, а не меняем display вручную
 
-        const btn = buttonElement || document.querySelector(`button[onclick*="${pageId}"]`);
-        if (btn) btn.classList.add('active');
+    // Активируем кнопку
+    const btn = buttonElement || document.querySelector(`.tab-btn[onclick*="${pageId}"]`);
+    if (btn) btn.classList.add('active');
 
-        if (pageId === 'slots') setTimeout(window.drawDynamicLines, 50);
-    };
+    if (pageId === 'slots') {
+        setTimeout(window.drawDynamicLines, 50);
+    }
+};
 
     /* ============================================================
     4. RPG CONFIG PARSER
@@ -2049,6 +2067,7 @@ backface-visibility: hidden;
             '<div style="display:flex; gap:4px; margin-top:4px; justify-content:flex-end;">' +
                 '<button id="btn-add-clover" style="background:transparent; color:#445; border:none; padding:2px 6px; font-size:11px; cursor:pointer; opacity:0.3; transition:0.2s;">1</button>' +
                 '<button id="btn-add-heart" style="background:transparent; color:#445; border:none; padding:2px 6px; font-size:11px; cursor:pointer; opacity:0.3; transition:0.2s;">2</button>' +
+                '<summary class="hint"><details class="collapsible-info"><div class="row-controls"><div><label>Барабанов (ширина):</label><input type="number" id="slot-count" value="3" min="1" max="6"></div><div><label>Рядов (высота):</label><input type="number" id="slot-rows" value="3" min="1" max="5"></div></div><div align="center"><button onclick="initSlots()">Применить настройки</button></div></details></summary>' +
             '</div>';
         anchor.appendChild(box);
 
