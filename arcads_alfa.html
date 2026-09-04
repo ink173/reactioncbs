@@ -1959,93 +1959,176 @@ window.showPage = function (pageId, buttonElement) {
     8. POPUPS
     ============================================================ */
     function openCloverPopup() {
-        const cfgKeys = Object.keys(STATE.config).filter((k) => k !== DANGER.BOMB && k !== DANGER.SKULL);
-        const shuffled = cfgKeys.sort(() => 0.5 - Math.random());
-        const opts = shuffled.slice(0, 3);
-        const bonus = Math.floor(Math.random() * 26) + 5;
-        const desc = document.getElementById('clover-popup-desc');
-        if (desc) desc.innerHTML = `окутано <span style="color:#00ffcc; font-weight:bold;">${bonus}</span> лепестками!`;
-        const box = document.getElementById('clover-options');
-        if (!box) return;
-        box.innerHTML = '';
-        opts.forEach((sym) => {
-            const btn = document.createElement('button');
-            btn.className = 'clover-option-btn';
-            btn.innerHTML = sym;
-            btn.onclick = () => {
-                const area = document.getElementById('a-c-i');
-                if (area) {
-                    let txt = area.value;
-                    if (!txt.includes('🍀')) txt += '\n🍀[10;+10:3i;r;f;];';
-                    const lines = txt.split('\n').map((l) => l.trim()).filter(Boolean);
-                    const updated = lines.map((line) => {
-                        const b1 = line.indexOf('[');
-                        const b2 = line.indexOf(']');
-                        if (b1 === -1 || b2 === -1) return line;
-                        const s = line.substring(0, b1).trim();
-                        const body = line.substring(b1 + 1, b2).split(';');
-                        let w = parseInt(body[0], 10) || 0;
-                        if (s === sym) w += bonus;
-                        if (s === '🍀') w += 10;
-                        body[0] = w;
-                        return s + '[' + body.join(';') + '];';
-                    });
-                    area.value = updated.join('\n');
-                    area.dispatchEvent(new Event('input', { bubbles: true }));
-                }
-                const log = document.getElementById('slot-log');
-                if (log) {
-                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;">🍀 Удача! Шанс ${sym} +${bonus}, Клевер +10</div>`;
-                }
-                document.getElementById('clover-popup').style.display = 'none';
-            };
-            box.appendChild(btn);
-        });
-        document.getElementById('clover-popup').style.display = 'flex';
+    const cfgKeys = Object.keys(STATE.config).filter((k) => k !== DANGER.BOMB && k !== DANGER.SKULL);
+    const shuffled = cfgKeys.sort(() => 0.5 - Math.random());
+    const opts = shuffled.slice(0, 3);
+    const bonus = Math.floor(Math.random() * 26) + 5;
+
+    const desc = document.getElementById('clover-popup-desc');
+    if (desc) desc.innerHTML = `окутано <span style="color:#00ffcc; font-weight:bold;">${bonus}</span> лепестками!`;
+
+    const box = document.getElementById('clover-options');
+    if (!box) return;
+    box.innerHTML = '';
+
+    opts.forEach((sym) => {
+        const btn = document.createElement('button');
+        btn.className = 'clover-option-btn';
+        
+        // 🔥 ДОБАВЛЯЕМ ЦВЕТ РАМКИ
+        const color = getRarityColor(sym);
+        btn.style.borderColor = color;
+        btn.style.borderWidth = '2px';
+        btn.style.borderStyle = 'solid';
+        
+        // 🔥 ДОБАВЛЯЕМ ПОДПИСЬ С РЕДКОСТЬЮ
+        const rarityLabel = RARITY_CONFIG[STATE.config[sym]?.r?.toLowerCase()]?.label || '';
+        btn.innerHTML = `${sym} <span style="font-size:10px; color:${color};">[${rarityLabel}]</span>`;
+        
+        btn.onclick = () => {
+            const area = document.getElementById('a-c-i');
+            if (area) {
+                let txt = area.value;
+                if (!txt.includes('🍀')) txt += '\n🍀[10;+10:3i;r;f;];';
+                const lines = txt.split('\n').map((l) => l.trim()).filter(Boolean);
+                const updated = lines.map((line) => {
+                    const b1 = line.indexOf('[');
+                    const b2 = line.indexOf(']');
+                    if (b1 === -1 || b2 === -1) return line;
+                    const s = line.substring(0, b1).trim();
+                    const body = line.substring(b1 + 1, b2).split(';');
+                    let w = parseInt(body[0], 10) || 0;
+                    if (s === sym) w += bonus;
+                    if (s === '🍀') w += 10;
+                    body[0] = w;
+                    return s + '[' + body.join(';') + '];';
+                });
+                area.value = updated.join('\n');
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+            const log = document.getElementById('slot-log');
+            if (log) {
+                log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;">🍀 Удача! Шанс ${sym} +${bonus}, Клевер +10</div>`;
+            }
+            document.getElementById('clover-popup').style.display = 'none';
+        };
+        box.appendChild(btn);
+    });
+
+    // 🔥 СТИЛИЗАЦИЯ САМОГО ПОПАПА
+    const popup = document.getElementById('clover-popup');
+    if (popup) {
+        const content = popup.querySelector('.modal-content');
+        if (content) {
+            content.style.borderColor = '#00ffcc';
+            content.style.boxShadow = '0 0 30px #00ffcc40';
+        }
     }
 
-    function openExplosionPopup() {
-        const pool = [DANGER.BLAST, DANGER.SKULL, DANGER.BOMB];
-        const shuffled = pool.sort(() => 0.5 - Math.random());
-        const opts = shuffled.slice(0, 2);
-        const bonus = Math.floor(Math.random() * 36) + 5;
-        const desc = document.getElementById('explosion-popup-desc');
-        if (desc) desc.innerHTML = `где-то взрыв? окутано… <span style="color:#ffcc00; font-weight:bold;">${bonus}</span> гнилыми лепестками…`;
-        const box = document.getElementById('explosion-options');
-        if (!box) return;
-        box.innerHTML = '';
-        opts.forEach((sym) => {
-            const btn = document.createElement('button');
-            btn.className = 'explosion-option-btn';
-            btn.innerHTML = sym;
-            btn.onclick = () => {
-                const area = document.getElementById('a-c-i');
-                if (area) {
-                    const lines = area.value.split('\n').map((l) => l.trim()).filter(Boolean);
-                    const updated = lines.map((line) => {
-                        const b1 = line.indexOf('[');
-                        const b2 = line.indexOf(']');
-                        if (b1 === -1 || b2 === -1) return line;
-                        const s = line.substring(0, b1).trim();
-                        const body = line.substring(b1 + 1, b2).split(';');
-                        let w = parseInt(body[0], 10) || 0;
-                        if (s === sym) w += bonus;
-                        body[0] = w;
-                        return s + '[' + body.join(';') + '];';
-                    });
-                    area.value = updated.join('\n');
-                    area.dispatchEvent(new Event('input', { bubbles: true }));
-                }
-                const log = document.getElementById('slot-log');
-                if (log) {
-                    log.innerHTML += `<div style="color:#ff3300; font-weight:bold; margin-top:5px;">💥 шанс ${sym} увеличен на +${bonus}!</div>`;
-                }
-                document.getElementById('explosion-popup').style.display = 'none';
-            };
-            box.appendChild(btn);
-        });
-        document.getElementById('explosion-popup').style.display = 'flex';
+    document.getElementById('clover-popup').style.display = 'flex';
+}
+
+function openExplosionPopup() {
+    const pool = [DANGER.BLAST, DANGER.SKULL, DANGER.BOMB];
+    const shuffled = pool.sort(() => 0.5 - Math.random());
+    const opts = shuffled.slice(0, 2);
+    const bonus = Math.floor(Math.random() * 36) + 5;
+
+    const desc = document.getElementById('explosion-popup-desc');
+    if (desc) desc.innerHTML = `где-то взрыв? окутано… <span style="color:#ffcc00; font-weight:bold;">${bonus}</span> гнилыми лепестками…`;
+
+    const box = document.getElementById('explosion-options');
+    if (!box) return;
+    box.innerHTML = '';
+
+    opts.forEach((sym) => {
+        const btn = document.createElement('button');
+        btn.className = 'explosion-option-btn';
+        
+        // 🔥 ДОБАВЛЯЕМ ЦВЕТ РАМКИ
+        const color = getRarityColor(sym);
+        btn.style.borderColor = color;
+        btn.style.borderWidth = '2px';
+        btn.style.borderStyle = 'solid';
+        
+        // 🔥 ДОБАВЛЯЕМ ПОДПИСЬ С РЕДКОСТЬЮ
+        const rarityLabel = RARITY_CONFIG[STATE.config[sym]?.r?.toLowerCase()]?.label || '';
+        btn.innerHTML = `${sym} <span style="font-size:10px; color:${color};">[${rarityLabel}]</span>`;
+        
+        btn.onclick = () => {
+            const area = document.getElementById('a-c-i');
+            if (area) {
+                const lines = area.value.split('\n').map((l) => l.trim()).filter(Boolean);
+                const updated = lines.map((line) => {
+                    const b1 = line.indexOf('[');
+                    const b2 = line.indexOf(']');
+                    if (b1 === -1 || b2 === -1) return line;
+                    const s = line.substring(0, b1).trim();
+                    const body = line.substring(b1 + 1, b2).split(';');
+                    let w = parseInt(body[0], 10) || 0;
+                    if (s === sym) w += bonus;
+                    body[0] = w;
+                    return s + '[' + body.join(';') + '];';
+                });
+                area.value = updated.join('\n');
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+            const log = document.getElementById('slot-log');
+            if (log) {
+                log.innerHTML += `<div style="color:#ff3300; font-weight:bold; margin-top:5px;">💥 шанс ${sym} увеличен на +${bonus}!</div>`;
+            }
+            document.getElementById('explosion-popup').style.display = 'none';
+        };
+        box.appendChild(btn);
+    });
+
+    // 🔥 СТИЛИЗАЦИЯ САМОГО ПОПАПА
+    const popup = document.getElementById('explosion-popup');
+    if (popup) {
+        const content = popup.querySelector('.modal-content');
+        if (content) {
+            content.style.borderColor = '#ff8800';
+            content.style.boxShadow = '0 0 30px #ff880040';
+        }
     }
+
+    document.getElementById('explosion-popup').style.display = 'flex';
+}
+// ============================================================
+// 8.1. СИСТЕМА РЕДКОСТИ (RARITY SYSTEM)
+// ============================================================
+
+const RARITY_CONFIG = {
+    'r':  { label: 'Обычный', color: '#ffffff', weight: 50, class: 'rarity-r' },
+    'sr': { label: 'Редкий', color: '#00ff00', weight: 20, class: 'rarity-sr' },
+    'ur': { label: 'Эпический', color: '#ff2244', weight: 10, class: 'rarity-ur' },
+    'sp': { label: 'Особый', color: '#ff8800', weight: 10, class: 'rarity-sp' },
+    'se': { label: 'Лунный', color: '#0000ff', weight: 10, class: 'rarity-se' },
+};
+
+const TOTAL_RARITY_WEIGHT = Object.values(RARITY_CONFIG).reduce((sum, r) => sum + r.weight, 0);
+
+function getRarityColor(symbol) {
+    const cfg = STATE.config[symbol];
+    if (!cfg || !cfg.r) return '#ffffff';
+    const rarityKey = cfg.r.toLowerCase();
+    return RARITY_CONFIG[rarityKey]?.color || '#ffffff';
+}
+
+function getRarityClass(symbol) {
+    const cfg = STATE.config[symbol];
+    if (!cfg || !cfg.r) return 'rarity-r';
+    const rarityKey = cfg.r.toLowerCase();
+    return RARITY_CONFIG[rarityKey]?.class || 'rarity-r';
+}
+
+function getRarityChance(symbol) {
+    const cfg = STATE.config[symbol];
+    if (!cfg || !cfg.r) return 0;
+    const rarityKey = cfg.r.toLowerCase();
+    const weight = RARITY_CONFIG[rarityKey]?.weight || 0;
+    return Math.round((weight / TOTAL_RARITY_WEIGHT) * 100);
+}
 
     /* ============================================================
     9. UI INITIALISATION (С КНОПКАМИ)
@@ -2066,13 +2149,14 @@ window.showPage = function (pageId, buttonElement) {
             '<textarea id="a-c-i" style="width:100%; height:90px; background:#051014; color:#00ffcc; border:1px solid #15455b; border-radius:6px; padding:8px; font-family:monospace; font-size:12px; resize:vertical; box-sizing:border-box; white-space:pre-wrap;" spellcheck="false"></textarea>' +
             '<div style="display:flex; gap:4px; margin-top:4px; justify-content:flex-end;">' +
                 '<button id="btn-add-clover" style="background:transparent; color:#445; border:none; padding:2px 6px; font-size:11px; cursor:pointer; opacity:0.3; transition:0.2s;">1</button>' +
-                '<button id="btn-add-heart" style="background:transparent; color:#445; border:none; padding:2px 6px; font-size:11px; cursor:pointer; opacity:0.3; transition:0.2s;">2</button>' +
+                '<button id="btn-add-vanila" style="background:transparent; color:#445; border:none; padding:2px 6px; font-size:11px; cursor:pointer; opacity:0.3; transition:0.2s;">2</button>' +
+                '<button id="btn-add-dls1" style="background:transparent; color:#445; border:none; padding:2px 6px; font-size:11px; cursor:pointer; opacity:0.3; transition:0.2s;">2.1</button>' +
                 '<summary class="hint"><details class="collapsible-info"><div class="row-controls"><div><label>Барабанов (ширина):</label><input type="number" id="slot-count" value="3" min="1" max="6"></div><div><label>Рядов (высота):</label><input type="number" id="slot-rows" value="3" min="1" max="5"></div></div><div align="center"><button onclick="initSlots()">Применить настройки</button></div></details></summary>' +
             '</div>';
         anchor.appendChild(box);
 
         const tx = document.getElementById('a-c-i');
-        tx.value = '🍒[160;+5:3i;r;f;];\n🍋[100;+10:3i;r;f;];\n🍇[70;+20:3i;r;f;];\n🍏[60;+20:3i;r;f;];\n🌮[45;*2:3i;r;f;];\n💎[30;*5:2s,*10:3s;sr;f;];\n173[5;*10:2s,*10:3i;ur;f;];\n💣[30;-10:1,/2:2s,/0:3s;sp;c;];\n☠[15;/2:1s,/0:2s,/0:3i;se;c;];';
+        tx.value = '🍒[160;+5:3i;r;f;];\n🍋[100;+10:3i;r;f;];\n🍇[70;+20:3i;r;f;];\n🍏[60;+20:3i;r;f;];\n🌮[45;*2:3i;r;f;];\n💎[30;*5:2s,*10:3s;sr;f;];\n173[5;*10:2s,*10:3i;ur;f;];\n💣[30;-10:1,/2:2s,/0:3s;se;c;];\n☠[15;/2:1s,/0:2s,/0:3i;se;c;];';
         parseAdvConfig();
         tx.addEventListener('input', parseAdvConfig);
 
@@ -2098,21 +2182,120 @@ window.showPage = function (pageId, buttonElement) {
         });
 
         // 🔥 КНОПКА 2 — ЗАМЕНЯЕТ КОНФИГ НА НОВЫЙ СПИСОК (ЗАГЛУШКА)
-        document.getElementById('btn-add-heart').addEventListener('click', function() {
+        document.getElementById('btn-add-vanila').addEventListener('click', function() {
             const area = document.getElementById('a-c-i');
             if (!area) return;
             // 🔥 НОВЫЙ СПИСОК (ЗАГЛУШКА)
             const newConfig = 
-                '💙[250;prop"сердце":3p;r;f;];\n' +
-                '<img src="https://static.tildacdn.com/tild3465-3839-4439-a434-663163343538/emojemat14.svg" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[250;prop"сердце":3p;r;f;];\n' +
-                '🍀[250;0:3i;r;f;];\n' +
-                '💣[30;-10:1,/2:2s,/0:3s;sp;c;];\n' +
+                '<img src="image/ror2props/w/64px-Armor-Piercing_Rounds.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп1":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Backup_Magazine.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп2":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Bison_Steak.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп2":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Bundle_of_Fireworks.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп2":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Bustling_Fungus.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп4":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Cautious_Slug.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп5":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Crowbar.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп6":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Energy_Drink.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп7":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Focus_Crystal.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп8":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Gasoline.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп9":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Lens-Makers_Glasses.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп10":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Medkit.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп11":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Monster_Tooth.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп12":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Pauls_Goat_Hoof.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп13":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Personal_Shield_Generator.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп14":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Repulsion_Armor_Plate.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп15":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Rusted_Key.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп16":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Soldiers_Syringe.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп17":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Sticky_Bomb.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп18":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Stun_Grenade.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп19":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Topaz_Brooch.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп20":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Tougher_Times.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп21":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Tri-Tip_Dagger.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп22":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Warbanner.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп23":3p;r;f;];\n' +
+                '🍀[1000;0:3i;sp;f;];\n' +
+                '💣[30;-10:1,/2:2s,/0:3s;se;c;];\n' +
                 '☠[15;/2:1s,/0:2s,/0:3i;se;c;];';
             area.value = newConfig;
             area.dispatchEvent(new Event('input', { bubbles: true }));
             const log = document.getElementById('slot-log');
             if (log) {
                 log.innerHTML += `<div style="color:#ff66aa; font-weight:bold; margin-top:5px;">📦 Конфиг заменён на новый список!</div>`;
+            }
+        });
+
+         //  КНОПКА 2.1 
+        document.getElementById('btn-add-dls1').addEventListener('click', function() {
+            const area = document.getElementById('a-c-i');
+            if (!area) return;
+            let txt = area.value;
+             if (!txt.includes('<img src="image/ror2props/dls1/w/64px-Delicate_Watch.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls1/w/64px-Delicate_Watch.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"д1проп1":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/w/64px-Delicate_Watch.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/w/64px-Delicate_Watch.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="image/ror2props/dls1/w/64px-Mocha.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls1/w/64px-Mocha.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"д1проп2":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/w/64px-Mocha.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/w/64px-Mocha.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="image/ror2props/dls1/w/64px-Oddly-shaped_Opal.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls1/w/64px-Oddly-shaped_Opal.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"д1проп3":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/w/64px-Oddly-shaped_Opal.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/w/64px-Oddly-shaped_Opal.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="image/ror2props/dls1/w/64px-Power_Elixir.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls1/w/64px-Power_Elixir.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"д1проп4":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/w/64px-Power_Elixir.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/w/64px-Power_Elixir.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="./image/ror2props/dls1/w/64px-Roll_of_Pennies.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="./image/ror2props/dls1/w/64px-Roll_of_Pennies.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"д1проп5":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/w/64px-Roll_of_Pennies.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/w/64px-Roll_of_Pennies.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
             }
         });
 
