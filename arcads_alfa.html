@@ -2149,9 +2149,11 @@ function getRarityChance(symbol) {
             '<textarea id="a-c-i" style="width:100%; height:90px; background:#051014; color:#00ffcc; border:1px solid #15455b; border-radius:6px; padding:8px; font-family:monospace; font-size:12px; resize:vertical; box-sizing:border-box; white-space:pre-wrap;" spellcheck="false"></textarea>' +
             '<div style="display:flex; gap:4px; margin-top:4px; justify-content:flex-end;">' +
                 '<button id="btn-add-clover" style="background:transparent; color:#445; border:none; padding:2px 6px; font-size:11px; cursor:pointer; opacity:0.3; transition:0.2s;">1</button>' +
-                '<button id="btn-add-vanila" style="background:transparent; color:#445; border:none; padding:2px 6px; font-size:11px; cursor:pointer; opacity:0.3; transition:0.2s;">2</button>' +
-                '<button id="btn-add-dls1" style="background:transparent; color:#445; border:none; padding:2px 6px; font-size:11px; cursor:pointer; opacity:0.3; transition:0.2s;">2.1</button>' +
-                '<summary class="hint"><details class="collapsible-info"><div class="row-controls"><div><label>Барабанов (ширина):</label><input type="number" id="slot-count" value="3" min="1" max="6"></div><div><label>Рядов (высота):</label><input type="number" id="slot-rows" value="3" min="1" max="5"></div></div><div align="center"><button onclick="initSlots()">Применить настройки</button></div></details></summary>' +
+                
+                '<details style="background:transparent; color:#445; border:none; padding:2px 6px; font-size:11px; cursor:pointer; opacity:0.3; transition:0.2s;"><summary >2</summary><ur><li><button id="btn-add-vanila" style="background:transparent; color:#aaf; border:none; padding:2px 6px; font-size:11px; cursor:pointer; opacity:0.3; transition:0.2s;">Vanila</button></li> <li><button id="btn-add-dls1" style="background:transparent; color:#aaf; border:none; padding:2px 6px; font-size:11px; cursor:pointer; opacity:0.3; transition:0.2s;">DLS1</button></li><li><button id="btn-add-dls2" style="background:transparent; color:#aaf; border:none; padding:2px 6px; font-size:11px; cursor:pointer; opacity:0.3; transition:0.2s;">DLS2</button></li><li><button id="btn-add-dls3" style="background:transparent; color:#aaf; border:none; padding:2px 6px; font-size:11px; cursor:pointer; opacity:0.3; transition:0.2s;">DLS3</button></li></ul></details>' +
+
+                '<details style="background:transparent; color:#445; border:none; padding:2px 6px; font-size:11px; cursor:pointer; opacity:0.3; transition:0.2s;"><summary ></summary><div class="row-controls"><div><label>Барабанов (ширина):</label><input type="number" id="slot-count" value="3" min="1" max="6"></div><div><label>Рядов (высота):</label><input type="number" id="slot-rows" value="3" min="1" max="5"></div></div><div align="center"><button onclick="initSlots()">Применить настройки</button></div></details>' +
+                
             '</div>';
         anchor.appendChild(box);
 
@@ -2189,29 +2191,78 @@ function getRarityChance(symbol) {
             const newConfig = 
                 '<img src="image/ror2props/w/64px-Armor-Piercing_Rounds.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп1":3p;r;f;];\n' +
                 '<img src="image/ror2props/w/64px-Backup_Magazine.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп2":3p;r;f;];\n' +
-                '<img src="image/ror2props/w/64px-Bison_Steak.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп2":3p;r;f;];\n' +
-                '<img src="image/ror2props/w/64px-Bundle_of_Fireworks.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп2":3p;r;f;];\n' +
-                '<img src="image/ror2props/w/64px-Bustling_Fungus.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп4":3p;r;f;];\n' +
-                '<img src="image/ror2props/w/64px-Cautious_Slug.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп5":3p;r;f;];\n' +
-                '<img src="image/ror2props/w/64px-Crowbar.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп6":3p;r;f;];\n' +
-                '<img src="image/ror2props/w/64px-Energy_Drink.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп7":3p;r;f;];\n' +
-                '<img src="image/ror2props/w/64px-Focus_Crystal.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп8":3p;r;f;];\n' +
-                '<img src="image/ror2props/w/64px-Gasoline.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп9":3p;r;f;];\n' +
-                '<img src="image/ror2props/w/64px-Lens-Makers_Glasses.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп10":3p;r;f;];\n' +
-                '<img src="image/ror2props/w/64px-Medkit.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп11":3p;r;f;];\n' +
-                '<img src="image/ror2props/w/64px-Monster_Tooth.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп12":3p;r;f;];\n' +
-                '<img src="image/ror2props/w/64px-Pauls_Goat_Hoof.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп13":3p;r;f;];\n' +
-                '<img src="image/ror2props/w/64px-Personal_Shield_Generator.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп14":3p;r;f;];\n' +
-                '<img src="image/ror2props/w/64px-Repulsion_Armor_Plate.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп15":3p;r;f;];\n' +
-                '<img src="image/ror2props/w/64px-Rusted_Key.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп16":3p;r;f;];\n' +
-                '<img src="image/ror2props/w/64px-Soldiers_Syringe.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп17":3p;r;f;];\n' +
-                '<img src="image/ror2props/w/64px-Sticky_Bomb.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп18":3p;r;f;];\n' +
-                '<img src="image/ror2props/w/64px-Stun_Grenade.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп19":3p;r;f;];\n' +
-                '<img src="image/ror2props/w/64px-Topaz_Brooch.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп20":3p;r;f;];\n' +
-                '<img src="image/ror2props/w/64px-Tougher_Times.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп21":3p;r;f;];\n' +
-                '<img src="image/ror2props/w/64px-Tri-Tip_Dagger.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп22":3p;r;f;];\n' +
-                '<img src="image/ror2props/w/64px-Warbanner.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп23":3p;r;f;];\n' +
-                '🍀[1000;0:3i;sp;f;];\n' +
+                '<img src="image/ror2props/w/64px-Bison_Steak.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп3":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Bundle_of_Fireworks.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп4":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Bustling_Fungus.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп5":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Cautious_Slug.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп6":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Crowbar.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп7":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Energy_Drink.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп8":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Focus_Crystal.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп9":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Gasoline.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп10":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Lens-Makers_Glasses.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп11":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Medkit.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп12":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Monster_Tooth.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп13":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Pauls_Goat_Hoof.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп14":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Personal_Shield_Generator.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп15":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Repulsion_Armor_Plate.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп16":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Rusted_Key.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп17":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Soldiers_Syringe.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп18":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Sticky_Bomb.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп19":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Stun_Grenade.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп20":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Topaz_Brooch.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп21":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Tougher_Times.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп22":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Tri-Tip_Dagger.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп23":3p;r;f;];\n' +
+                '<img src="image/ror2props/w/64px-Warbanner.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"проп24":3p;r;f;];\n' +
+                
+                '<img src="image/ror2props/g/64px-AtG_Missile_Mk._1.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"проп25":3p;sr;f;];\n' +
+                '<img src="image/ror2props/g/64px-Bandolier.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"проп26":3p;sr;f;];\n' +
+                '<img src="image/ror2props/g/64px-Berzerkers_Pauldron.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"проп27":3p;sr;f;];\n' +
+                '<img src="image/ror2props/g/64px-Chronobauble.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"проп28":3p;sr;f;];\n' +
+                '<img src="image/ror2props/g/64px-Death_Mark.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"проп29":3p;sr;f;];\n' +
+                '<img src="image/ror2props/g/64px-Fuel_Cell.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"проп30":3p;sr;f;];\n' +
+                '<img src="image/ror2props/g/64px-Ghors_Tome.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"проп31":3p;sr;f;];\n' +
+                '<img src="image/ror2props/g/64px-Harvesters_Scythe.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"проп32":3p;sr;f;];\n' +
+                '<img src="image/ror2props/g/64px-Hopoo_Feather.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"проп33":3p;sr;f;];\n' +
+                '<img src="image/ror2props/g/64px-Infusion.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"проп34":3p;sr;f;];\n' +
+                '<img src="image/ror2props/g/64px-Kjaros_Band.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"проп35":3p;sr;f;];\n' +
+                '<img src="image/ror2props/g/64px-Leeching_Seed.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"проп36":3p;sr;f;];\n' +
+                '<img src="image/ror2props/g/64px-Lepton_Daisy.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"проп37":3p;sr;f;];\n' +
+                '<img src="image/ror2props/g/64px-Old_Guillotine.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"проп38":3p;sr;f;];\n' +
+                '<img src="image/ror2props/g/64px-Old_War_Stealthkit.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"проп39":3p;sr;f;];\n' +
+                '<img src="image/ror2props/g/64px-Predatory_Instincts.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"проп40":3p;sr;f;];\n' +
+                '<img src="image/ror2props/g/64px-Razorwire.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"проп41":3p;sr;f;];\n' +
+                '<img src="image/ror2props/g/64px-Red_Whip.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"проп42":3p;sr;f;];\n' +
+                '<img src="image/ror2props/g/64px-Rose_Buckler.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"проп43":3p;sr;f;];\n' +
+                '<img src="image/ror2props/g/64px-Runalds_Band.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"проп44":3p;sr;f;];\n' +
+                '<img src="image/ror2props/g/64px-Squid_Polyp.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"проп45":3p;sr;f;];\n' +
+                '<img src="image/ror2props/g/64px-Ukulele.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"проп46":3p;sr;f;];\n' +
+                '<img src="image/ror2props/g/64px-War_Horn.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"проп47":3p;sr;f;];\n' +
+                '<img src="image/ror2props/g/64px-Wax_Quail.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"проп48":3p;sr;f;];\n' +
+                '<img src="image/ror2props/g/64px-Will-o-the-wisp.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"проп49":3p;sr;f;];\n' +
+
+                '<img src="image/ror2props/r/64px-Aegis.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"проп50":3p;ur;f;];\n' +
+                '<img src="image/ror2props/r/64px-Alien_Head.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"проп51":3p;ur;f;];\n' +
+                '<img src="image/ror2props/r/64px-Brainstalks.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"проп52":3p;ur;f;];\n' +
+                '<img src="image/ror2props/r/64px-Brilliant_Behemoth.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"проп53":3p;ur;f;];\n' +
+                '<img src="image/ror2props/r/64px-Ceremonial_Dagger.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"проп54":3p;ur;f;];\n' +
+                '<img src="image/ror2props/r/64px-Defensive_Microbots.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"проп55":3p;ur;f;];\n' +
+                '<img src="image/ror2props/r/64px-Dios_Best_Friend.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"проп56":3p;ur;f;];\n' +
+                '<img src="image/ror2props/r/64px-Frost_Relic.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"проп57":3p;ur;f;];\n' +
+                '<img src="image/ror2props/r/64px-H3AD-5T_v2.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"проп58":3p;ur;f;];\n' +
+                '<img src="image/ror2props/r/64px-Happiest_Mask.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"проп59":3p;ur;f;];\n' +
+                '<img src="image/ror2props/r/64px-Hardlight_Afterburner.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"проп60":3p;ur;f;];\n' +
+                '<img src="image/ror2props/r/64px-Interstellar_Desk_Plant.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"проп61":3p;ur;f;];\n' +
+                '<img src="image/ror2props/r/64px-N-kuhana-s_Opinion.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"проп62":3p;ur;f;];\n' +
+                '<img src="image/ror2props/r/64px-Rejuvenation_Rack.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"проп63":3p;ur;f;];\n' +
+                '<img src="image/ror2props/r/64px-Resonance_Disc.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"проп64":3p;ur;f;];\n' +
+                '<img src="image/ror2props/r/64px-Sentient_Meat_Hook.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"проп65":3p;ur;f;];\n' +
+                '<img src="image/ror2props/r/64px-Shattering_Justice.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"проп66":3p;ur;f;];\n' +
+                '<img src="image/ror2props/r/64px-Soulbound_Catalyst.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"проп67":3p;ur;f;];\n' +
+                '<img src="image/ror2props/r/64px-Unstable_Tesla_Coil.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"проп68":3p;ur;f;];\n' +
+                '<img src="image/ror2props/r/64px-Wake_of_Vultures.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"проп69":3p;ur;f;];\n' +
+                '<img src="image/ror2props/r/64px-57_Leaf_Clover.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"проп69":3p;ur;f;];\n' +
+
+                '🍀[3000;0:3i;sp;f;];\n' +
                 '💣[30;-10:1,/2:2s,/0:3s;se;c;];\n' +
                 '☠[15;/2:1s,/0:2s,/0:3i;se;c;];';
             area.value = newConfig;
@@ -2297,7 +2348,531 @@ function getRarityChance(symbol) {
                     log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/w/64px-Roll_of_Pennies.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
                 }
             }
+            //  g - g - g
+            if (!txt.includes('<img src="./image/ror2props/dls1/g/64px-Hunters_Harpoon.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="./image/ror2props/dls1/g/64px-Hunters_Harpoon.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"д1проп6":3p;sr;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/g/64px-Hunters_Harpoon.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/g/64px-Hunters_Harpoon.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="./image/ror2props/dls1/g/64px-Ignition_Tank.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="./image/ror2props/dls1/g/64px-Ignition_Tank.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"д1проп7":3p;sr;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/g/64px-Ignition_Tank.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/g/64px-Ignition_Tank.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="./image/ror2props/dls1/g/64px-Regenerating_Scrap.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="./image/ror2props/dls1/g/64px-Regenerating_Scrap.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"д1проп8":3p;sr;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/g/64px-Regenerating_Scrap.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/g/64px-Regenerating_Scrap.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="./image/ror2props/dls1/g/64px-Shipping_Request_Form.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="./image/ror2props/dls1/g/64px-Shipping_Request_Form.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"д1проп9":3p;sr;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/g/64px-Shipping_Request_Form.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/g/64px-Shipping_Request_Form.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="./image/ror2props/dls1/g/64px-Shuriken.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="./image/ror2props/dls1/g/64px-Shuriken.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"д1проп10":3p;sr;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/g/64px-Shuriken.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/g/64px-Shuriken.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            //  r - r - r
+            if (!txt.includes('<img src="./image/ror2props/dls1/r/64px-Bens_Raincoat.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="./image/ror2props/dls1/r/64px-Bens_Raincoat.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"д1проп11":3p;sr;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/r/64px-Bens_Raincoat.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/r/64px-Bens_Raincoat.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="./image/ror2props/dls1/r/64px-Bottled_Chaos.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="./image/ror2props/dls1/r/64px-Bottled_Chaos.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"д1проп12":3p;sr;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/r/64px-Bottled_Chaos.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/r/64px-Bottled_Chaos.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="./image/ror2props/dls1/r/64px-Laser_Scope.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="./image/ror2props/dls1/r/64px-Laser_Scope.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"д1проп13":3p;sr;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/r/64px-Laser_Scope.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/r/64px-Laser_Scope.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="./image/ror2props/dls1/r/64px-Pocket_I.C.B.M.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="./image/ror2props/dls1/r/64px-Pocket_I.C.B.M.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"д1проп14":3p;sr;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/r/64px-Pocket_I.C.B.M.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/r/64px-Pocket_I.C.B.M.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="./image/ror2props/dls1/r/64px-Spare_Drone_Parts.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="./image/ror2props/dls1/r/64px-Spare_Drone_Parts.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"д1проп15":3p;sr;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/r/64px-Spare_Drone_Parts.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/r/64px-Spare_Drone_Parts.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="./image/ror2props/dls1/r/64px-Symbiotic_Scorpion.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="./image/ror2props/dls1/r/64px-Symbiotic_Scorpion.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"д1проп16":3p;sr;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/r/64px-Symbiotic_Scorpion.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls1/r/64px-Symbiotic_Scorpion.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
         });
+//  КНОПКА 2.2 
+        document.getElementById('btn-add-dls2').addEventListener('click', function() {
+            const area = document.getElementById('a-c-i');
+            if (!area) return;
+            let txt = area.value;
+             if (!txt.includes('<img src="image/ror2props/dls2/w/64px-Bolstering_Lantern.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls2/w/64px-Bolstering_Lantern.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"д2проп1":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/w/64px-Bolstering_Lantern.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/w/64px-Bolstering_Lantern.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="image/ror2props/dls2/w/64px-Chronic_Expansion.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls2/w/64px-Chronic_Expansion.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"д2проп2":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/w/64px-Chronic_Expansion.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/w/64px-Chronic_Expansion.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="image/ror2props/dls2/w/64px-Elusive_Antlers.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls2/w/64px-Elusive_Antlers.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"д2проп3":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/w/64px-Elusive_Antlers.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/w/64px-Elusive_Antlers.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="image/ror2props/dls2/w/64px-Warped_Echo.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls2/w/64px-Warped_Echo.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"д2проп4":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/w/64px-Warped_Echo.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/w/64px-Warped_Echo.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            //  g - g - g
+            if (!txt.includes('<img src="image/ror2props/dls2/g/64px-Breaching_Fin.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls2/g/64px-Breaching_Fin.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"д2проп5":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/g/64px-Breaching_Fin.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/g/64px-Breaching_Fin.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="image/ror2props/dls2/g/64px-Chance_Doll.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls2/g/64px-Chance_Doll.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"д2проп6":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/g/64px-Chance_Doll.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/g/64px-Chance_Doll.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="image/ror2props/dls2/g/64px-Luminous_Shot.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls2/g/64px-Luminous_Shot.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"д2проп7":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/g/64px-Luminous_Shot.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/g/64px-Luminous_Shot.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="image/ror2props/dls2/g/64px-Noxious_Thorn.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls2/g/64px-Noxious_Thorn.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"д2проп8":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/g/64px-Noxious_Thorn.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/g/64px-Noxious_Thorn.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="image/ror2props/dls2/g/64px-Prayer_Beads.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls2/g/64px-Prayer_Beads.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"д2проп9":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/g/64px-Prayer_Beads.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/g/64px-Prayer_Beads.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="image/ror2props/dls2/g/64px-Sale_Star.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls2/g/64px-Sale_Star.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"д2проп10":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/g/64px-Sale_Star.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/g/64px-Sale_Star.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="image/ror2props/dls2/g/64px-Unstable_Transmitter.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls2/g/64px-Unstable_Transmitter.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"д2проп11":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/g/64px-Unstable_Transmitter.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/g/64px-Unstable_Transmitter.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            //  r - r - r
+            if (!txt.includes('<img src="image/ror2props/dls2/r/64px-Electric_Boomerang.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls2/r/64px-Electric_Boomerang.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"д2проп12":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/r/64px-Electric_Boomerang.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/r/64px-Electric_Boomerang.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="image/ror2props/dls2/r/64px-Growth_Nectar.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls2/r/64px-Growth_Nectar.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"д2проп13":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/r/64px-Growth_Nectar.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/r/64px-Growth_Nectar.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="image/ror2props/dls2/r/64px-Runic_Lens.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls2/r/64px-Runic_Lens.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"д2проп14":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/r/64px-Runic_Lens.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/r/64px-Runic_Lens.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="image/ror2props/dls2/r/64px-Sonorous_Whispers.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls2/r/64px-Sonorous_Whispers.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"д2проп15":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/r/64px-Sonorous_Whispers.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/r/64px-Sonorous_Whispers.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="image/ror2props/dls2/r/64px-War_Bonds.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls2/r/64px-War_Bonds.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"д2проп16":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/r/64px-War_Bonds.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls2/r/64px-War_Bonds.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+        });
+
+//  КНОПКА 2.3 
+        document.getElementById('btn-add-dls3').addEventListener('click', function() {
+            const area = document.getElementById('a-c-i');
+            if (!area) return;
+            let txt = area.value;
+             if (!txt.includes('<img src="image/ror2props/dls3/w/64px-Eclipse_Lite.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls3/w/64px-Eclipse_Lite.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"д3проп1":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls3/w/64px-Eclipse_Lite.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls3/w/64px-Eclipse_Lite.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="image/ror2props/dls3/w/64px-Hikers_Boots.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls3/w/64px-Hikers_Boots.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[150;prop"д3проп2":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls3/w/64px-Hikers_Boots.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls3/w/64px-Hikers_Boots.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            //  g - g - g
+            if (!txt.includes('<img src="image/ror2props/dls3/g/64px-Box_of_Dynamite.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls3/g/64px-Box_of_Dynamite.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"д3проп3":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls3/g/64px-Box_of_Dynamite.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls3/g/64px-Box_of_Dynamite.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="image/ror2props/dls3/g/64px-Collectors_Compulsion.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls3/g/64px-Collectors_Compulsion.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"д3проп4":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls3/g/64px-Collectors_Compulsion.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls3/g/64px-Collectors_Compulsion.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="image/ror2props/dls3/g/64px-Faraday_Spur.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls3/g/64px-Faraday_Spur.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"д3проп5":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls3/g/64px-Faraday_Spur.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls3/g/64px-Faraday_Spur.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="image/ror2props/dls3/g/64px-Kinetic_Dampener.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls3/g/64px-Kinetic_Dampener.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[100;prop"д3проп6":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls3/g/64px-Kinetic_Dampener.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls3/g/64px-Kinetic_Dampener.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            //  r - r - r
+            if (!txt.includes('<img src="image/ror2props/dls3/r/64px-Networked_Suffering.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls3/r/64px-Networked_Suffering.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"д3проп7":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls3/r/64px-Networked_Suffering.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls3/r/64px-Networked_Suffering.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="image/ror2props/dls3/r/64px-Orphaned_Core.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls3/r/64px-Orphaned_Core.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"д3проп8":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls3/r/64px-Orphaned_Core.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls3/r/64px-Orphaned_Core.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+            if (!txt.includes('<img src="image/ror2props/dls3/r/64px-Substandard_Duplicator.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[')) {
+                txt += '\n<img src="image/ror2props/dls3/r/64px-Substandard_Duplicator.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji">[50;prop"д3проп9":3p;r;f;];';
+                area.value = txt;
+                area.dispatchEvent(new Event('input', { bubbles: true }));
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#00ffcc; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls3/r/64px-Substandard_Duplicator.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> добавлен</div>`;
+                }
+            } else {
+                const log = document.getElementById('slot-log');
+                if (log) {
+                    log.innerHTML += `<div style="color:#ffaa00; font-weight:bold; margin-top:5px;"><img src="image/ror2props/dls3/r/64px-Substandard_Duplicator.webp" style="height: 1.6em; vertical-align: middle; display: inline-block; margin: 0 4px;" alt="emoji"> уже есть.</div>`;
+                }
+            }
+        });
+
 
         initSlots();
     }
